@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>活動報名平台 操作說明</title>
+    <title>活動報名平台常見問題</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -12,12 +12,12 @@
           extend: {
             colors: {
               primary: {
-                50: "#ecf5ff",
-                100: "#d9ecff",
-                500: "#409EFF",
-                600: "#337ecc",
-                700: "#265f99",
-                800: "#1a3f66",
+                50: "#edf3ff",
+                100: "#d6e3ff",
+                500: "#2f6bff",
+                600: "#1f57f0",
+                700: "#1c4ee0",
+                800: "#1a2f8f",
               },
               success: {
                 50: "#f0f9eb",
@@ -67,2470 +67,942 @@
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body
-    class="bg-slate-50 text-slate-700 font-sans transition-colors duration-300 antialiased"
-  >
+  <body class="font-sans antialiased">
     <a href="#main" class="skip-link">跳至主要內容</a>
     <!-- Top Header -->
-    <header
-      class="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md"
-    >
-      <div class="flex h-16 items-center justify-between px-4 md:px-6 gap-4">
-        <div class="flex items-center gap-2 md:gap-4 min-w-0">
-          <button
-            type="button"
-            id="sidebar-toggle"
-            aria-label="開啟目錄"
-            aria-controls="sidebar"
-            aria-expanded="false"
-            class="block lg:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg"
-          >
-            <i class="fa-solid fa-bars text-xl"></i>
-          </button>
-          <div class="flex items-center">
-            <span class="font-bold text-lg md:text-2xl text-slate-900 whitespace-nowrap"
-              >活動報名平台 操作說明</span
-            >
-            <span
-              class="ml-2.5 text-xs font-semibold px-2.5 py-0.5 bg-blue-100 text-blue-800 rounded-full"
-              >v2.0.0</span
-            >
-          </div>
-        </div>
-
-        <div class="hidden lg:flex items-center gap-4 w-1/3 max-w-md">
-          <div class="relative w-full hidden lg:block">
-            <span
-              class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400"
-            >
-              <i class="fa-solid fa-magnifying-glass"></i>
-            </span>
-            <input
-              type="search"
-              id="global-search"
-              placeholder="搜尋操作說明"
-              aria-label="搜尋操作說明"
-              autocomplete="off"
-              class="w-full pl-10 pr-4 py-2.5 text-base bg-slate-100 border border-transparent rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 focus:bg-white transition-all outline-none"
-            />
-              <div id="global-search-results" class="search-results" hidden></div>
-          </div>
-        </div>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="#top"
+          ><span class="brand-mark" aria-hidden="true"
+            ><i class="fa-solid fa-ticket"></i></span
+          >活動報名平台</a
+        >
+        <span class="version">v2.0.0</span>
+        <button type="button" id="search-open" hidden>
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 搜尋
+        </button>
       </div>
     </header>
 
-    <!-- Main Workspace Container -->
-    <div class="flex min-h-[calc(100vh-4rem)]">
-      <div id="sidebar-backdrop" hidden></div>
-      <!-- Left Sidebar Navigation -->
-      <aside
-        id="sidebar"
-        class="fixed inset-y-0 left-0 z-30 w-80 mt-16 overflow-y-auto border-r border-slate-200 bg-white transition-transform duration-300 transform -translate-x-full lg:translate-x-0 custom-scrollbar pb-12"
-      >
-        <div class="p-5">
-          <div class="mb-5 lg:hidden">
-            <div class="relative">
-              <span
-                class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400"
-              >
-                <i class="fa-solid fa-magnifying-glass"></i>
-              </span>
-              <input
-                type="search"
-                id="mobile-search"
-                placeholder="搜尋操作說明"
-                aria-label="搜尋操作說明"
-                autocomplete="off"
-                class="w-full pl-10 pr-4 py-2 text-base bg-slate-100 border border-transparent rounded-xl focus:ring-2 focus:ring-primary-500 outline-none"
-              />
-                <div id="mobile-search-results" class="search-results" hidden></div>
-            </div>
-          </div>
-
-          <nav class="space-y-6" aria-label="操作說明目錄">
-            <div>
-                <a
-                  href="#sec-start"
-                  class="sidebar-link flex items-center justify-between pl-3 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                >
-                  <span>快速開始</span>
-                </a>
-            </div>
-            <div class="space-y-2">
-              <h3 class="px-3 text-base font-bold text-slate-800">使用前準備</h3>
-              <div class="space-y-1">
-                <a
-                  href="#sec-support-type"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >支援的活動類型</a
-                >
-                <a
-                  href="#sec-execution"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >活動階段執行事項</a
-                >
-                <a
-                  href="#sec-roles"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >權限種類</a
-                >
-                <a
-                  href="#sec-login"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >系統登入方式</a
-                >
-                <a
-                  href="#sec-apply"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >平台申請方式</a
-                >
-                <a
-                  href="#sec-notifications"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >公文與 Email 通知需求</a
-                >
-                <a
-                  href="#sec-privacy"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >個資規範</a
-                >
-              </div>
-            </div>
-            <div class="space-y-2">
-              <h3 class="px-3 text-base font-bold text-slate-800">建立活動</h3>
-              <div class="space-y-1">
-                <a
-                  href="#sec-config-basic"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >活動基本設定</a
-                >
-                <a
-                  href="#sec-page"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >活動頁設定</a
-                >
-                <a
-                  href="#sec-config-form"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >報名表單設定</a
-                >
-                <a
-                  href="#sec-email"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >Email 通知信設定</a
-                >
-                <a
-                  href="#sec-products"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >商品管理</a
-                >
-                <a
-                  href="#sec-publish"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >發佈內容設定</a
-                >
-              </div>
-            </div>
-            <div class="space-y-2">
-              <h3 class="px-3 text-base font-bold text-slate-800">報名與現場管理</h3>
-              <div class="space-y-1">
-                <a
-                  href="#sec-list-checkin-management"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >名單與報到管理</a
-                >
-                <a
-                  href="#sec-participants"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >活動名單批次匯出</a
-                >
-                <a
-                  href="#sec-sms"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >發送通知簡訊</a
-                >
-                <a
-                  href="#sec-checkin"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >現場報到作業</a
-                >
-              </div>
-            </div>
-            <div class="space-y-2">
-              <h3 class="px-3 text-base font-bold text-slate-800">費用與退款</h3>
-              <div class="space-y-1">
-                <a
-                  href="#sec-payment-methods"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >支援的付款方式</a
-                >
-                <a
-                  href="#sec-transaction-fees"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >各項手續費明細</a
-                >
-                <a
-                  href="#sec-payment-invoice"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >付款與發票</a
-                >
-                <a
-                  href="#sec-sales"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >銷售紀錄與報表</a
-                >
-                <a
-                  href="#sec-refund-flows"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >交易與退款流程</a
-                >
-              </div>
-            </div>
-            <div class="space-y-2">
-              <h3 class="px-3 text-base font-bold text-slate-800">範本與附件</h3>
-              <div class="space-y-1">
-                <a
-                  href="#sec-tpl-active-email"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >舉辦活動 Email 通知信</a
-                >
-                <a
-                  href="#sec-tpl-active-doc-udn"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >起案公文 (聯合報)</a
-                >
-                <a
-                  href="#sec-tpl-active-doc-non-udn"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >起案公文 (非聯合報)</a
-                >
-                <a
-                  href="#sec-tpl-refund-email"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >退款 Email 通知信</a
-                >
-                <a
-                  href="#sec-tpl-refund-doc"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >線下退款公文</a
-                >
-                <a
-                  href="#sec-tpl-attachments"
-                  class="sidebar-link block pl-8 pr-3 py-1.5 text-base text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
-                  >附件下載</a
-                >
-              </div>
-            </div>
-          </nav>
+    <div class="hero" id="top">
+      <div class="wrap">
+        <h1><span>活動報名平台 FAQ</span></h1>
+        <p>輸入關鍵字，或從下方分類尋找解答</p>
+        <div class="hero-search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="global-search"
+            placeholder="例如：退款、匯出、QR Code"
+            aria-label="搜尋常見問題"
+            autocomplete="off"
+          />
+          <div id="global-search-results" class="search-results" hidden></div>
         </div>
-      </aside>
+      </div>
+    </div>
 
-      <!-- Right Main Content Area -->
-      <main id="main" tabindex="-1" class="flex-1 lg:ml-80 p-6 md:p-12 w-full overflow-hidden">
-        <!-- 快速開始 -->
-        <section id="sec-start" class="scroll-mt-24 mb-16">
-          <h1 class="text-3xl font-bold text-slate-900">快速開始</h1>
-          <p class="mt-3 text-base text-slate-600">從申請到活動結束的作業順序，點擊連結可前往詳細說明。</p>
-          <ol class="steps">
-            <li>
-              <div>
-                <strong>申請平台權限</strong>
-                <p>首次使用時，向行動發展部申請帳號。</p>
-              </div>
-              <a href="#sec-apply">申請方式</a>
-            </li>
-            <li>
-              <div>
-                <strong>通知行動發展部</strong>
-                <p>活動前一週寄送 Email；依活動類型確認是否需要電子公文。</p>
-              </div>
-              <a href="#sec-notifications">公文與 Email 需求</a>
-            </li>
-            <li>
-              <div>
-                <strong>建立活動與報名表</strong>
-                <p>設定活動內容、審核方式、通知信及報名欄位。</p>
-              </div>
-              <a href="#sec-config-basic">活動基本設定</a>
-            </li>
-            <li>
-              <div>
-                <strong>新增商品</strong>
-                <p>僅付費活動需要，於「商品管理」新增。</p>
-              </div>
-              <a href="#sec-products">商品管理</a>
-            </li>
-            <li>
-              <div>
-                <strong>發佈並啟用報名</strong>
-                <p>報名啟用預設為停用，發佈後請確認已切換為啟用。</p>
-              </div>
-              <a href="#sec-publish">發佈內容設定</a>
-            </li>
-            <li>
-              <div>
-                <strong>現場報到</strong>
-                <p>以行動裝置掃描 QR Code，或輸入報名序號報到。</p>
-              </div>
-              <a href="#sec-checkin">現場報到作業</a>
-            </li>
-            <li>
-              <div>
-                <strong>活動結束後</strong>
-                <p>匯出名單；付費活動於收到對帳單後確認金額並申請撥款。</p>
-              </div>
-              <a href="#sec-execution">活動階段執行事項</a>
-            </li>
-          </ol>
-        </section>
+    <div class="layout wrap">
+      <nav class="cats" aria-label="常見問題分類">
+        <a href="#faq-popular"
+          ><span class="icon" aria-hidden="true"
+            ><i class="fa-solid fa-fire"></i></span
+          >熱門問題</a
+        >
+        <a href="#faq-setup"
+          ><span class="icon" aria-hidden="true"
+            ><i class="fa-solid fa-sliders"></i></span
+          >報名與活動設定</a
+        >
+        <a href="#faq-list"
+          ><span class="icon" aria-hidden="true"
+            ><i class="fa-solid fa-qrcode"></i></span
+          >名單與報到</a
+        >
+        <a href="#faq-pay"
+          ><span class="icon" aria-hidden="true"
+            ><i class="fa-solid fa-credit-card"></i></span
+          >付款與發票</a
+        >
+        <a href="#faq-refund"
+          ><span class="icon" aria-hidden="true"
+            ><i class="fa-solid fa-rotate-left"></i></span
+          >退款</a
+        >
+        <a href="#faq-apply"
+          ><span class="icon" aria-hidden="true"
+            ><i class="fa-solid fa-file-signature"></i></span
+          >申請與費用</a
+        >
+        <a href="#section-templates"
+          ><span class="icon" aria-hidden="true"
+            ><i class="fa-solid fa-copy"></i></span
+          >範本與附件</a
+        >
+      </nav>
 
-        <!-- 章節：使用前準備 -->
-        <section id="section-support" class="space-y-12">
-          <h1 class="text-3xl font-bold text-slate-900 border-b border-slate-200 pb-5">使用前準備</h1>
-
-          <div id="sec-support-type" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">支援的活動類型</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div
-                class="p-6 bg-white border border-slate-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow"
-              >
-                <span
-                  class="text-xs font-bold text-success-600 bg-success-50 px-3 py-1 rounded-full"
-                  >支援類型</span
-                >
-                <ul
-                  class="mt-4 space-y-3.5 text-base text-slate-600 list-disc pl-5 marker:text-success-500"
-                >
-                  <li>需要報名報到 (記名)</li>
-                  <li>需要限制報名名額</li>
-                  <li>需要審核報名者資格</li>
-                  <li>需要線上/線下金流支援</li>
-                </ul>
-              </div>
-              <div
-                class="p-6 bg-white border border-slate-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow"
-              >
-                <span
-                  class="text-xs font-bold text-danger-600 bg-danger-50 px-3 py-1 rounded-full"
-                  >不支援項目</span
-                >
-                <ul
-                  class="mt-4 space-y-3.5 text-base text-slate-600 list-disc pl-5 marker:text-danger-500"
-                >
-                  <li>需要對號入座劃位</li>
-                  <li>提供實體票券</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div id="sec-execution" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">活動階段執行事項</h2>
-            <div
-              class="overflow-x-auto border border-slate-200 rounded-2xl bg-white"
-            >
-              <table class="w-full text-base text-left">
-                <thead
-                  class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200"
-                >
-                  <tr>
-                    <th class="p-4 md:p-5 w-1/4">活動階段</th>
-                    <th class="p-4 md:p-5">執行事項與對應窗口</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-600">
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">首次使用平台</td>
-                    <td class="p-4 md:p-5">
-                      <ul
-                        class="list-disc pl-6 space-y-2 marker:text-primary-500"
-                      >
-                        <li>
-                          <strong>內部單位：</strong
-                          >於電子公文申請平台使用權限。
-                        </li>
-                        <li>
-                          <strong>外部單位：</strong
-                          >除電子公文申請外，須另行簽立平台使用合約。
-                        </li>
-                      </ul>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">活動開始前</td>
-                    <td class="p-4 md:p-5">
-                      <strong>活動申請與通知：</strong
-                      >營運單位須寄送 Email 通知行動發展部活動內容。付費活動或使用簡訊功能的活動涉及費用，另須發起活動起案電子公文，供財務核對；未使用簡訊的免費活動不需發公文。
-                      <p class="mt-2">
-                        平台可能於活動期間進行版本更新、功能異動或維護。請於活動前一週通知，以便行動發展部事先確認時程，避免影響活動設定與活動進行。
-                      </p>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">活動期間</td>
-                    <td class="p-4 md:p-5">
-                      處理取消報名、退款作業之需求，以及其他活動營運相關之各類問題諮詢。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">活動結束後</td>
-                    <td class="p-4 md:p-5">
-                      <ul
-                        class="list-disc pl-6 space-y-2 marker:text-primary-500"
-                      >
-                        <li>
-                          <strong>行動發展部：</strong
-                          >於每月月初提供上月對帳單給營運單位。
-                        </li>
-                        <li>
-                          <strong>營運單位：</strong
-                          >確認對帳單金額無誤後，發起電子公文申請撥款，並提供發票
-                          / 黏貼憑證單等財務文件交給行動發展部。
-                        </li>
-                      </ul>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div id="sec-roles" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">權限種類</h2>
-            <p class="text-base text-slate-500">
-              本平台共分為兩大帳號權限，請依業務需求申請對應的帳號層級：
-            </p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div
-                class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:border-primary-200 transition-all"
-              >
-                <span
-                  class="text-xs font-bold text-primary-600 bg-primary-50 px-3 py-1 rounded-full border border-primary-100"
-                  >平台使用者 (PM 以上層級)</span
-                >
-                <ul
-                  class="mt-4 space-y-3 text-base text-slate-600 list-disc pl-5 marker:text-primary-500"
-                >
-                  <li>擁有一切活動管理、名單與報到管理權限</li>
-                  <li>擁有付費管理權限 (商品管理、銷售紀錄、銷售統計報表)</li>
-                  <li>登入後僅能看到自己名下的活動</li>
-                  <li>匯出活動名單須另外於活動的「活動管理人員」開啟權限</li>
-                  <li>具有查看活動成效統計功能之權限</li>
-                </ul>
-              </div>
-              <div
-                class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:border-indigo-200 transition-all"
-              >
-                <span
-                  class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100"
-                  >進場管理 (現場機動支援與工讀生)</span
-                >
-                <ul
-                  class="mt-4 space-y-3 text-base text-slate-600 list-disc pl-5 marker:text-indigo-500"
-                >
-                  <li>專用於現場報到作業，僅能使用掃描或手動報到</li>
-                  <li class="text-danger-500 font-medium">
-                    無法檢視或編輯活動設定、不具匯出名單與退款權限
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div id="sec-login" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">系統登入方式</h2>
-            <div
-              class="p-6 bg-white border border-slate-200 rounded-3xl shadow-sm"
-            >
-              <div class="flex gap-4 items-start">
-                <div class="bg-danger-50 text-danger-500 p-4 rounded-2xl">
-                  <i class="fa-solid fa-shield-halved text-3xl"></i>
-                </div>
-                <div class="space-y-3">
-                  <h4 class="text-lg font-bold text-slate-800">
-                    單一登入 (SSO) 安全機制
-                  </h4>
-                  <ul
-                    class="list-disc pl-5 space-y-2 text-base text-slate-600 leading-relaxed"
-                  >
-                    <li>
-                      統一以 Gmail 帳號 (@gmail.com 或 @udngroup.com) 登入
-                    </li>
-                    <li>
-                      若出現登入後無法看到頁面資料或阻擋，可能是公司防毒軟體或防火牆的網頁安全防護所致，請聯繫 IT 協助排除。
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="sec-apply" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">平台申請方式</h2>
-            <p class="text-base text-slate-500">
-              請向行動發展部負責的窗口申請，並附上以下資訊：
-            </p>
-
-            <div
-              class="p-6 bg-slate-100 border border-slate-200 text-slate-800 rounded-3xl space-y-4 relative"
-            >
-              <button
-                type="button" onclick="copyToClipboard('apply-template', this)"
-                class="absolute top-5 right-5 bg-primary-700 hover:bg-primary-800 text-white text-sm font-bold py-2 px-4 rounded-xl transition-all shadow-sm"
-              >
-                <i class="fa-solid fa-copy mr-1.5"></i> 複製範本
-              </button>
-              <div
-                class="text-xs text-slate-600 font-semibold"
-              >
-                申請資訊
-              </div>
-              <pre
-                id="apply-template"
-                class="text-base font-sans text-slate-600 whitespace-pre-wrap pt-2 leading-relaxed"
-              >
-* 姓名：
-* 單位：
-* 角色權限： (平台使用者 / 進場管理)
-* Gmail 帳號：</pre
-              >
-            </div>
-          </div>
-
-          <div id="sec-notifications" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">
-              活動公文與 Email 通知需求
+      <main id="main" tabindex="-1">
+        <!-- 常見問題：新增題目時複製一組 <details class="qa">；熱門題目另加入 .popular 清單 -->
+        <section id="section-faq" class="faq-sections">
+          <div id="faq-popular">
+            <h2 class="cat-title">
+              <span class="icon" aria-hidden="true"
+                ><i class="fa-solid fa-fire"></i></span
+              >熱門問題
             </h2>
-            <div
-              class="overflow-x-auto border border-slate-200 rounded-2xl bg-white"
-            >
-              <table class="w-full text-base text-left keep">
-                <thead
-                  class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200"
+            <ul class="popular">
+              <li>
+                <a href="#faq-publish"
+                  ><span class="icon" aria-hidden="true"
+                    ><i class="fa-solid fa-sliders"></i></span
+                  ><span>活動已經發佈，為什麼還不能報名？</span></a
                 >
-                  <tr>
-                    <th class="p-4 md:p-5">活動類型</th>
-                    <th class="p-4 md:p-5 text-center">發送電子公文</th>
-                    <th class="p-4 md:p-5 text-center">Email 通知行動發展部</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-medium">免費活動</td>
-                    <td class="p-4 md:p-5 text-center text-info-500">—</td>
-                    <td class="p-4 md:p-5 text-center text-success-500">
-                      <i class="fa-solid fa-circle-check text-xl"></i>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-medium">
-                      免費活動 + 啟用簡訊功能
-                    </td>
-                    <td class="p-4 md:p-5 text-center text-success-500">
-                      <i class="fa-solid fa-circle-check text-xl"></i>
-                    </td>
-                    <td class="p-4 md:p-5 text-center text-success-500">
-                      <i class="fa-solid fa-circle-check text-xl"></i>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-medium">付費活動</td>
-                    <td class="p-4 md:p-5 text-center text-success-500">
-                      <i class="fa-solid fa-circle-check text-xl"></i>
-                    </td>
-                    <td class="p-4 md:p-5 text-center text-success-500">
-                      <i class="fa-solid fa-circle-check text-xl"></i>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-medium">
-                      付費活動 + 啟用簡訊功能
-                    </td>
-                    <td class="p-4 md:p-5 text-center text-success-500">
-                      <i class="fa-solid fa-circle-check text-xl"></i>
-                    </td>
-                    <td class="p-4 md:p-5 text-center text-success-500">
-                      <i class="fa-solid fa-circle-check text-xl"></i>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+              </li>
+              <li>
+                <a href="#faq-form-type"
+                  ><span class="icon" aria-hidden="true"
+                    ><i class="fa-solid fa-sliders"></i></span
+                  ><span>自訂問卷該選哪一種項目？</span></a
+                >
+              </li>
+              <li>
+                <a href="#faq-form-setup"
+                  ><span class="icon" aria-hidden="true"
+                    ><i class="fa-solid fa-sliders"></i></span
+                  ><span>如何新增並設定問卷題目？</span></a
+                >
+              </li>
+              <li>
+                <a href="#faq-export"
+                  ><span class="icon" aria-hidden="true"
+                    ><i class="fa-solid fa-qrcode"></i></span
+                  ><span>為什麼看不到「匯出 Excel」按鈕？</span></a
+                >
+              </li>
+              <li>
+                <a href="#faq-resend"
+                  ><span class="icon" aria-hidden="true"
+                    ><i class="fa-solid fa-qrcode"></i></span
+                  ><span>報名者沒收到通知信，如何重發？</span></a
+                >
+              </li>
+              <li>
+                <a href="#faq-qr"
+                  ><span class="icon" aria-hidden="true"
+                    ><i class="fa-solid fa-qrcode"></i></span
+                  ><span>現場 QR Code 掃不到怎麼辦？</span></a
+                >
+              </li>
+              <li>
+                <a href="#faq-expired"
+                  ><span class="icon" aria-hidden="true"
+                    ><i class="fa-solid fa-credit-card"></i></span
+                  ><span>報名者的繳費代碼過期了怎麼辦？</span></a
+                >
+              </li>
+              <li>
+                <a href="#faq-auto-refund"
+                  ><span class="icon" aria-hidden="true"
+                    ><i class="fa-solid fa-rotate-left"></i></span
+                  ><span>取消報名後會自動退款嗎？</span></a
+                >
+              </li>
+              <li>
+                <a href="#faq-refund-type"
+                  ><span class="icon" aria-hidden="true"
+                    ><i class="fa-solid fa-rotate-left"></i></span
+                  ><span>退款要走線上還是線下？</span></a
+                >
+              </li>
+              <li>
+                <a href="#faq-doc"
+                  ><span class="icon" aria-hidden="true"
+                    ><i class="fa-solid fa-file-signature"></i></span
+                  ><span>辦活動前要發公文，還是寄 Email 就好？</span></a
+                >
+              </li>
+            </ul>
           </div>
 
-          <div id="sec-privacy" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">個資規範</h2>
-            <div
-              class="p-6 bg-white border border-slate-200 rounded-2xl"
-            >
-              <h4
-                class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-3"
-              >
-                個人資料保護與告知義務
-              </h4>
-              <ul
-                class="list-disc pl-6 space-y-3 text-base text-slate-600 marker:text-primary-500"
-              >
-                <li>
-                  在取得報名者資訊前，應於報名網頁中公告<strong>「個資告知事項」</strong>，並徵得使用者主動勾選同意。
-                </li>
-                <li>
-                  本平台提供三種制式的「個資告知事項」聲明範本，各營運單位應依據實際需要收集之個資欄位，於建立活動報名網頁時修改以符合適法性。
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <!-- 章節：建立活動 -->
-        <section id="section-3" class="space-y-12 mt-16 pt-16 border-t border-slate-200">
-          <h1 class="text-3xl font-bold text-slate-900 border-b border-slate-200 pb-5">建立活動</h1>
-
-          <div id="sec-config-basic" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">活動基本設定</h2>
-            <h3 class="text-lg font-bold text-slate-800">常用設定</h3>
-            <p class="text-base text-slate-600">每場活動都需要確認的項目。</p>
-            <div class="fields">
-              <div class="field">
-                <h3>活動名稱</h3>
-                <div class="field-body">
-                <p>避免使用特殊字元或符號，例如：<code>#</code>, <code>%</code>, <code>&amp;</code>。</p>
-                </div>
-              </div>
-              <div class="field" id="field-managers">
-                <h3>活動所屬單位與管理人員</h3>
-                <div class="field-body">
-                <p>選擇單位後，將該單位的使用者加入為管理人員，並逐人設定是否可匯出名單。</p>
-                <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>所屬單位預設為使用者的單位，可由下拉選單變更。</li>
-                    <li>活動可跨單位管理。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-              <div class="field">
-                <h3>活動類型</h3>
-                <div class="field-body">
-                <p>免費 (預設) 或付費。選擇付費後，須設定付費方式並新增商品 (<a href="#sec-products">商品管理</a>)，報名者才能付款。</p>
-                </div>
-              </div>
-              <div class="field">
-                <h3>報名審核</h3>
-                <div class="field-body">
-                <p>預設停用。啟用後，須通過審核才算報名完成；付費活動還須完成付款。</p>
-                <p>各階段寄送的信件請見<a href="#sec-email">Email 通知信設定</a>。</p>
-                </div>
-              </div>
-              <div class="field">
-                <h3>接受報名身分</h3>
-                <div class="field-body">
-                <ul class="list-disc pl-6 space-y-1">
-                    <li><strong>直接報名</strong> (預設)：不需登入。</li>
-                    <li><strong>udn 會員</strong>：登入後才能報名，須向行動發展部呂宥嫻取得 O2O 登入網址。</li>
-                  </ul>
-                <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>兩種身分可同時勾選。</li>
-                    <li>O2O 是 udn 會員登入服務，報名者登入後會返回報名表頁填寫。</li>
-                    <li>目前僅開放「O2O Token 登入」，須輸入 O2O 專案的登入網址。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-              <div class="field">
-                <h3>活動與報名時間</h3>
-                <div class="field-body">
-                <p>兩者分開設定，活動開始後仍可接受報名。</p>
-                <p><strong>超過活動結束時間後，活動內容與名單會鎖定，無法更改。</strong></p>
-                <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>活動網頁的報名按鈕會依狀態顯示：尚未開始、立即報名、報名額滿、報名截止。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-              <div class="field">
-                <h3>活動名額</h3>
-                <div class="field-body">
-                <p>額滿後自動停止報名；報名期間內有人取消而釋出名額時，會恢復開放。</p>
-                <p>勾選「隱藏」只是不顯示名額，仍會依上限判斷是否額滿。</p>
-                <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>額滿時，活動頁仍正常顯示，報名按鈕顯示「報名額滿」且無法報名。</li>
-                    <li>額滿時，直接開啟報名表頁網址也無法報名。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-              <div class="field">
-                <h3>資料保存時間</h3>
-                <div class="field-body">
-                <p>預設 3 年，最少 1 年。<strong>期滿會自動刪除報名資料，請在期滿前匯出名單。</strong></p>
-                <ol class="flow " aria-label="報名資料保存與刪除時程">
-                  <li><small>活動結束日的次日起</small><strong>保存期限內，可查詢與匯出</strong></li>
-                  <li class="warn"><small>保存期限屆滿</small><strong>系統自動刪除報名資料</strong></li>
-                  <li class="stop"><small>屆滿後再滿 6 個月</small><strong>永久刪除，無法還原</strong></li>
-                </ol>
-                <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>自動刪除後，後台名單、匯出報表及報名者的報名查詢皆不再顯示，報表的報名人數也不再計入。</li>
-                    <li>活動頁本身不受影響。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-            </div>
-            <h3 class="text-lg font-bold text-slate-800 pt-4">進階設定</h3>
-            <p class="text-base text-slate-600">依活動需求使用，不需要時可略過。</p>
-            <div class="fields">
-              <div class="field">
-                <h3>啟用雙語版本</h3>
-                <div class="field-body">
-                <p>活動網頁可切換繁中 / 英文，後台會增加英文輸入欄位。英文留空時，顯示中文內容。</p>
-                <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>增加的英文欄位包含活動名稱、活動簡介、活動地點名稱、活動地址等。</li>
-                    <li>若自訂按鈕顯示文字，英文版也會套用相同的自訂文字。</li>
-                    <li>報名表單的英文設定請見<a href="#sec-config-form">報名表單設定</a>。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-              <div class="field">
-                <h3>自訂活動頁網址</h3>
-                <div class="field-body">
-                <p>適用於另有活動官網的活動。設定後，「回活動頁」按鈕會連結至此網址。</p>
-                </div>
-              </div>
-              <div class="field">
-                <h3>設定網頁追蹤碼</h3>
-                <div class="field-body">
-                <p>使用自己的 GA、FB Pixel 或 GTM 時設定。</p>
-                <ul class="list-disc pl-6 space-y-1">
-                    <li><strong>GTM</strong>：<code>&lt;script&gt;</code> 貼在追蹤碼 (head)，<code>&lt;noscript&gt;</code> 貼在追蹤碼 (body)。</li>
-                    <li><strong>GA、FB Pixel</strong>：完整追蹤碼貼在追蹤碼 (head)。</li>
+          <div id="faq-setup">
+            <h2 class="cat-title">
+              <span class="icon" aria-hidden="true"
+                ><i class="fa-solid fa-sliders"></i></span
+              >報名與活動設定
+            </h2>
+            <div class="faq">
+              <details class="qa" id="faq-publish">
+                <summary><h3>活動已經發佈，為什麼還不能報名？</h3></summary>
+                <div class="qa-body">
+                  <p>
+                    「報名啟用」預設為<strong>停用</strong>，發佈後須另外切換為啟用，報名者才能報名。
+                  </p>
+                  <p>若已啟用仍無法報名，請再確認：</p>
+                  <ul>
+                    <li>
+                      目前時間是否在設定的啟用時間內
+                      (預設為報名開始與結束時間)。
+                    </li>
+                    <li>活動是否已額滿。</li>
                   </ul>
                 </div>
-              </div>
-              <div class="field" id="field-venue">
-                <h3>展場入場登錄 (外部 QR Code)</h3>
-                <div class="field-body">
-                <p>活動使用展館閘門掃描入場時啟用 (預設停用)。</p>
-                <ol class="flow " aria-label="展場入場登錄流程">
-                  <li><small>步驟 1</small><strong>上傳展館提供的入場序號 (CSV)</strong></li>
-                  <li><small>步驟 2</small><strong>系統自動將序號綁定至報名者</strong></li>
-                  <li><small>步驟 3</small><strong>報名者以展館 QR Code 入場</strong></li>
-                </ol>
-                <p><strong>展館的掃碼資料不會匯入平台，平台的報到狀態不會更新。</strong></p>
-                <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>CSV 格式：A1 儲存格為欄位標題，自 A2 起每列填寫一筆序號，中間不可有空行。</li>
-                    <li>可多次上傳，後續上傳的序號會累加至既有資料。</li>
-                    <li>展館 QR Code 會取代活動報名平台的 QR Code，顯示於報名完成頁與報名查詢結果頁；尚未綁定時不顯示。</li>
-                    <li>若要在 Email 通知信中附上展館 QR Code，請使用變數 <code>%&lt;taitra_qrcode_url&gt;</code>。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-            </div>
-
-            <!-- Content settings sub-tabs -->
-            <div
-              class="hidden flex gap-2 p-1.5 bg-slate-100 rounded-xl max-w-lg mb-5"
-            >
-              <button
-                onclick="toggleActiveConfigTab('basic')"
-                id="btn-tab-basic"
-                class="flex-1 py-2 text-sm font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition-all"
-              >
-                活動基本設定
-              </button>
-              <button
-                onclick="toggleActiveConfigTab('display')"
-                id="btn-tab-display"
-                class="flex-1 py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition-all"
-              >
-                頁面顯示設定
-              </button>
-              <button
-                onclick="toggleActiveConfigTab('email')"
-                id="btn-tab-email"
-                class="flex-1 py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition-all"
-              >
-                Email通知與變數
-              </button>
-            </div>
-
-            <!-- Config Tab: Basic -->
-            <div
-              id="config-basic-tab"
-              class="hidden overflow-x-auto border border-slate-200 rounded-2xl bg-white"
-            >
-              <table class="w-full text-base text-left">
-                <thead
-                  class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200"
-                >
-                  <tr>
-                    <th class="p-4 md:p-5 w-1/4">欄位</th>
-                    <th class="p-4 md:p-5">設定說明</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-600">
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">活動名稱</td>
-                    <td class="p-4 md:p-5">
-                      請盡量避免使用特殊字元或符號，例如：<code>#</code>,
-                      <code>%</code>, <code>&</code>。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">活動所屬單位</td>
-                    <td class="p-4 md:p-5">
-                      用於識別各活動招收的新會員所屬歸屬單位。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">活動管理人員</td>
-                    <td class="p-4 md:p-5">
-                      指定該活動有哪些人員可以共同管理，並可設定其是否具備「匯出報名名單」之權限。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">是否為付費活動</td>
-                    <td class="p-4 md:p-5">
-                      勾選付費後，必須先至「行動支付支援平台」建立商品，再至活動報名平台「商品管理」新增商品串接。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">付款方式</td>
-                    <td class="p-4 md:p-5">
-                      <ul class="list-disc pl-5 space-y-1 text-slate-600">
-                        <li>信用卡 (國內卡 / 國外卡)</li>
-                        <li>Google Pay</li>
-                        <li>Apple Pay (Safari 限定)</li>
-                        <li>Line Pay</li>
-                        <li>ATM</li>
-                        <li>超商代碼繳費</li>
-                        <li class="list-none text-slate-500 font-medium mt-1">
-                          ※ 付款頁會依據付款金額判定顯示，例如：ATM 金額 &gt; 5
-                          萬或超商 &gt; 2 萬時，系統會自動在付款頁隱藏該選項。
-                        </li>
-                      </ul>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">接受報名身分</td>
-                    <td class="p-4 md:p-5">
-                      <ol class="list-decimal pl-5 space-y-1">
-                        <li>
-                          登入 udn 會員：目前僅開放「O2O Token 登入」註冊系統
-                        </li>
-                        <li>
-                          登入 Facebook / Google 報名：
-                          <strong>暫未開放</strong>
-                        </li>
-                        <li>不需登入，直接填寫報名表</li>
-                      </ol>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">活動與報名時間</td>
-                    <td class="p-4 md:p-5">
-                      超過活動結束時間後，活動內容與名單皆會鎖定，無法更改。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">資料保存時間</td>
-                    <td class="p-4 md:p-5">
-                      預設保存
-                      <strong>3 年</strong
-                      >。時間到期時系統將自動刪除該活動名單資料。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">活動名額</td>
-                    <td class="p-4 md:p-5">
-                      活動名額額滿時，活動頁仍正常顯示，但點擊報名按鈕時會提示活動已額滿。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">活動 Tag</td>
-                    <td class="p-4 md:p-5">
-                      輸入 Tag ，可方便日後於後台管理或搜尋活動。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">自訂活動頁網址</td>
-                    <td class="p-4 md:p-5">
-                      設定後，該活動所有「回活動頁」的按鈕，將會連結至設定的網址。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">報名者識別身分</td>
-                    <td class="p-4 md:p-5">
-                      若需要判斷報名者的 udn 會員身分，例如 VIP
-                      或一般會員，須提供身分判斷條件的協作平台與條件參數
-                      <span class="text-red-600 font-medium"
-                        >(請先通知行動發展部設定)</span
-                      >。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">
-                      報名成功通知回傳資訊
-                    </td>
-                    <td class="p-4 md:p-5">
-                      若報名成功須回傳資訊到特定管理後台，須提供其協作平台與須回傳的資訊參數
-                      <span class="text-red-600 font-medium"
-                        >(請先通知行動發展部設定)</span
-                      >。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">新增追蹤碼</td>
-                    <td class="p-4 md:p-5">
-                      若營運單位有自行設定 GA 或 FB 追蹤碼需求，依照 GA / FB
-                      的指示在頁首、內容插入追蹤碼。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">外貿協會展場登錄</td>
-                    <td class="p-4 md:p-5">
-                      如需使用外部 QR code，啟用並上傳 csv
-                      檔後，報名完成與查詢結果頁面將僅顯示該外部 QR Code 憑證。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">備註</td>
-                    <td class="p-4 md:p-5">
-                      內部人員註記用途，不顯示在活動網頁。
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Config Tab: Display -->
-            <div
-              id="config-display-tab"
-              class="hidden overflow-x-auto border border-slate-200 rounded-2xl bg-white"
-            >
-              <table class="w-full text-base text-left">
-                <thead
-                  class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200"
-                >
-                  <tr>
-                    <th class="p-4 md:p-5 w-1/4">欄位</th>
-                    <th class="p-4 md:p-5">設定說明</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-600">
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">活動簡介</td>
-                    <td class="p-4 md:p-5">
-                      支援 html 格式，圖片會視版面自動適應寬度尺寸 (最大寬度
-                      100%)。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">
-                      活動地點與 GPS 座標
-                    </td>
-                    <td class="p-4 md:p-5">
-                      請使用 Google Maps
-                      提供的標準經緯度數值。如均未輸入，網頁導覽與內文不會顯示標題。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">主/協辦單位 Logo</td>
-                    <td class="p-4 md:p-5">
-                      若僅輸入網址而未上傳實體圖檔，網頁將不予顯示 Logo。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">不顯示 QR Code</td>
-                    <td class="p-4 md:p-5">
-                      適用於「免費且免審核活動」，勾選後報名成功不會顯示 QR Code
-                      憑證。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">
-                      查詢結果是否顯示 QR Code
-                    </td>
-                    <td class="p-4 md:p-5">
-                      若選擇隱藏，客戶於活動網頁查詢報名結果時，不顯示 QR Code
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Config Tab: Email -->
-            <div id="config-email-tab" class="hidden space-y-4">
-              <div class="bg-slate-100 p-5 rounded-xl mb-4">
-                <span class="text-base font-bold text-slate-800 block mb-3"
-                  >通知信觸發機制規則：</span
-                >
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-                  <div class="bg-white p-3 rounded-lg shadow-sm">
-                    <strong class="block mb-1">免費活動：</strong>
-                    報名成功即發送
-                  </div>
-                  <div class="bg-white p-3 rounded-lg shadow-sm">
-                    <strong class="block mb-1">免費審核：</strong>
-                    發送審核通知 &amp; 審核成功通知信
-                  </div>
-                  <div class="bg-white p-3 rounded-lg shadow-sm">
-                    <strong class="block mb-1">付費活動：</strong>
-                    付款完成即發送付款成功通知
-                  </div>
-                  <div class="bg-white p-3 rounded-lg shadow-sm">
-                    <strong class="block mb-1">付費審核：</strong>
-                    審核成功發送內含付款連結通知信
+              </details>
+              <details class="qa" id="faq-unique">
+                <summary><h3>報名表的「唯一值」是做什麼用的？</h3></summary>
+                <div class="qa-body">
+                  <p>
+                    用來阻擋重複報名。勾選的欄位內容<strong>全部相同</strong>時，才會判定為重複。
+                  </p>
+                  <p>例如同時勾選「姓名」和「手機號碼」：</p>
+                  <div class="overflow-x-auto">
+                    <table class="keep">
+                      <thead>
+                        <tr>
+                          <th scope="col">第二筆報名資料</th>
+                          <th scope="col">結果</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>姓名相同、手機號碼相同</td>
+                          <td>判定重複，無法報名</td>
+                        </tr>
+                        <tr>
+                          <td>姓名相同、手機號碼不同</td>
+                          <td>可以報名</td>
+                        </tr>
+                      </tbody>
+                    </table>
                   </div>
                 </div>
-              </div>
-
-              <div
-                class="overflow-x-auto border border-slate-200 rounded-2xl bg-white"
-              >
-                <table class="w-full text-base text-left">
-                  <thead
-                    class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200"
-                  >
-                    <tr>
-                      <th class="p-4 md:p-5">通知信可用參數變數</th>
-                      <th class="p-4 md:p-5">自動替換變數說明</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-slate-100 text-slate-600">
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;user_name&gt;
-                      </td>
-                      <td class="p-4 md:p-5">自動帶入報名者填寫的姓名</td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;phone&gt;
-                      </td>
-                      <td class="p-4 md:p-5">自動帶入報名者電話 / 手機號碼</td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;signup_serial&gt;
-                      </td>
-                      <td class="p-4 md:p-5">系統產生的唯一報到序號</td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;taitra_qrcode_url&gt;
-                      </td>
-                      <td class="p-4 md:p-5">
-                        外貿協會展場 QR Code (若有上傳)
-                      </td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;qrcode_url&gt;
-                      </td>
-                      <td class="p-4 md:p-5">平台專屬的 QR Code</td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;signup_date&gt;
-                      </td>
-                      <td class="p-4 md:p-5">報名日期</td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;activity_name&gt;
-                      </td>
-                      <td class="p-4 md:p-5">活動名稱</td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;signup_start_date&gt;
-                      </td>
-                      <td class="p-4 md:p-5">報名開始日期</td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;signup_end_date&gt;
-                      </td>
-                      <td class="p-4 md:p-5">報名結束日期</td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;activity_start_date&gt;
-                      </td>
-                      <td class="p-4 md:p-5">活動開始日期</td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;activity_end_date&gt;
-                      </td>
-                      <td class="p-4 md:p-5">活動結束日期</td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;activity_url&gt;
-                      </td>
-                      <td class="p-4 md:p-5">活動連結</td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;signup_query_url&gt;
-                      </td>
-                      <td class="p-4 md:p-5">報名查詢</td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td
-                        class="p-4 md:p-5 font-mono text-primary-600 font-semibold"
-                      >
-                        %&lt;paypage_url&gt;
-                      </td>
-                      <td class="p-4 md:p-5">付費活動之專屬繳費連結網址</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div id="sec-page" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">活動頁設定</h2>
-            <div class="fields">
-              <div class="field">
-                <h3>活動圖檔與 Logo</h3>
-                <div class="field-body">
-                <ul class="list-disc pl-6 space-y-1">
-                  <li>活動圖檔：尺寸 1280 x 448 px，比例不符時會自動裁切。</li>
-                  <li>
-                    主辦 / 協辦單位 Logo：尺寸 360 x 120 px。未上傳 Logo 時，活動網頁以文字顯示單位名稱。
-                  </li>
-                  <li>皆支援 JPEG / PNG / WebP，檔案須小於 500 KB。</li>
-                </ul>
+              </details>
+              <details class="qa" id="faq-form-type">
+                <summary><h3>自訂問卷該選哪一種項目？</h3></summary>
+                <div class="qa-body">
+                  <p>依想問的內容選擇：</p>
+                  <div class="overflow-x-auto">
+                    <table class="keep">
+                      <thead>
+                        <tr>
+                          <th scope="col">想問的內容</th>
+                          <th scope="col">使用項目</th>
+                          <th scope="col">題目範例</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>從幾個選項中選一個</td>
+                          <td>單選群組 (Radio Group)</td>
+                          <td>用餐選擇：葷食 / 素食</td>
+                        </tr>
+                        <tr>
+                          <td>選項較多，只能選一個</td>
+                          <td>下拉選單 (Select)</td>
+                          <td>居住縣市</td>
+                        </tr>
+                        <tr>
+                          <td>可以選好幾個</td>
+                          <td>核取方塊群組 (Checkbox Group)</td>
+                          <td>想參加的場次</td>
+                        </tr>
+                        <tr>
+                          <td>簡短文字</td>
+                          <td>文字欄位 (Text Field)</td>
+                          <td>公司名稱、職稱</td>
+                        </tr>
+                        <tr>
+                          <td>較長的文字</td>
+                          <td>文字區塊 (Text Area)</td>
+                          <td>想對講者提出的問題</td>
+                        </tr>
+                        <tr>
+                          <td>數量</td>
+                          <td>數字 (Number)</td>
+                          <td>同行人數</td>
+                        </tr>
+                        <tr>
+                          <td>日期</td>
+                          <td>日期欄位 (Date Field)</td>
+                          <td>預計到訪日期</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p>
+                    選好後，請見<a href="#faq-form-setup"
+                      >如何新增並設定問卷題目</a
+                    >。
+                  </p>
                 </div>
-              </div>
-              <div class="field">
-                <h3>活動地點與 GPS 座標</h3>
-                <div class="field-body">
-                <ul class="list-disc pl-6 space-y-1">
-                  <li>GPS 座標請使用 Google Maps 提供的標準經緯度數值。</li>
-                  <li>
-                    活動地點名稱、活動地址、GPS 座標只要輸入任一項，活動網頁便會顯示活動地點標題；三項皆未輸入則不顯示。
-                  </li>
-                </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="sec-config-form" class="scroll-mt-24 space-y-6">
-            <h2 class="text-2xl font-bold text-slate-800">報名表單設定</h2>
-            <div class="fields">
-              <div class="field">
-                <h3>預設報名資料欄位</h3>
-                <div class="field-body">
-                <p><strong>唯一值設定</strong>：用來阻擋重複報名。勾選的欄位「全部相同」時，才會判定為重複。</p>
-                <p><strong>查詢識別</strong>：報名者以手機號碼和簡訊驗證碼查詢報名。</p>
-                </div>
-              </div>
-              <div class="field">
-                <h3>自訂問卷欄位</h3>
-                <div class="field-body">
-                <p>將右側項目拖曳至左側即可新增，上下拖曳可調整順序，點擊項目右上角的「編輯」可設定內容。</p>
-                <h4>可用的問卷項目</h4>
-                <ul class="pairs">
-                    <li><strong>核取方塊群組 (Checkbox Group)</strong><span>可複選</span></li>
-                    <li><strong>日期欄位 (Date Field)</strong></li>
-                    <li><strong>數字 (Number)</strong></li>
-                    <li><strong>單選群組 (Radio Group)</strong><span>單選</span></li>
-                    <li><strong>下拉選單 (Select)</strong><span>單選</span></li>
-                    <li><strong>文字欄位 (Text Field)</strong><span>簡答</span></li>
-                    <li><strong>文字區塊 (Text Area)</strong><span>詳答</span></li>
+              </details>
+              <details class="qa" id="faq-form-setup">
+                <summary><h3>如何新增並設定問卷題目？</h3></summary>
+                <div class="qa-body">
+                  <p>以「用餐選擇」為例：</p>
+                  <ol>
+                    <li>將右側的「單選群組 (Radio Group)」拖曳到左側。</li>
+                    <li>
+                      點擊項目右上角的鉛筆圖示
+                      <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                      (編輯)。
+                    </li>
+                    <li>在「標籤 (Label)」輸入題目名稱：用餐選擇。</li>
+                    <li>
+                      在「選項
+                      (Options)」新增葷食、素食，<strong>左右兩欄都要輸入相同文字</strong>。
+                    </li>
+                    <li>必須回答的題目，勾選「必要的 (Required)」。</li>
+                    <li>上下拖曳項目，調整題目順序。</li>
+                  </ol>
+                  <div class="alert">
+                    <p>
+                      <strong>選項 (Options) 的左右兩欄須輸入相同內容</strong>
+                    </p>
+                    <table class="keep">
+                      <thead>
+                        <tr>
+                          <th scope="col"></th>
+                          <th scope="col">左欄 (網頁顯示)</th>
+                          <th scope="col">右欄 (報表匯出欄位名稱)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">✓ 正確</th>
+                          <td>素食</td>
+                          <td>素食</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">✕ 錯誤</th>
+                          <td>素食</td>
+                          <td>option-1</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <p>
+                      右欄會成為匯出報表的欄位標題。若保留
+                      option-1，報表上就看不出是哪個選項。
+                    </p>
+                  </div>
+                  <p>
+                    「占位符
+                    (Placeholder)」是填寫前顯示在欄位中的提示，例如「請輸入公司全名」。
+                  </p>
+                  <h4>啟用雙語版本時</h4>
+                  <ul>
+                    <li>
+                      標籤與占位符會增加英文欄位 (English Label、English
+                      Placeholder)。
+                    </li>
+                    <li>
+                      選項英文請於「選項英文對照」點擊「同步目前選項」後輸入。
+                    </li>
                   </ul>
-                <h4>項目可設定的內容</h4>
-                <ul class="pairs">
-                    <li><strong>必要的 (Required)</strong><span>設為必填</span></li>
-                    <li><strong>標籤 (Label)</strong><span>項目名稱</span></li>
-                    <li><strong>選項 (Options)</strong><span>可選擇的內容</span></li>
-                    <li><strong>占位符 (Placeholder)</strong><span>提醒輸入內容</span></li>
-                  </ul>
-                <div class="alert">
-                  <p><strong>選項 (Options) 的左右兩欄須輸入相同內容</strong></p>
-                  <table class="keep">
-                    <thead><tr><th scope="col"></th><th scope="col">左欄 (網頁顯示)</th><th scope="col">右欄 (報表匯出欄位名稱)</th></tr></thead>
-                    <tbody>
-                      <tr><th scope="row">✓ 正確</th><td>素食</td><td>素食</td></tr>
-                      <tr><th scope="row">✕ 錯誤</th><td>素食</td><td>option-1</td></tr>
-                    </tbody>
-                  </table>
-                  <p>新增或修改選項時，請同時確認兩欄。</p>
                 </div>
-                <details class="more">
-                  <summary>雙語版本的設定方式</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>會增加標籤 (English Label) 與占位符 (English Placeholder) 的英文欄位。</li>
-                    <li>選項英文請於「選項英文對照」點擊「同步目前選項」後輸入。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-              <div class="field">
-                <h3>個資使用聲明</h3>
-                <div class="field-body">
-                <p>固定啟用，不可關閉。請依收集個資的形式選擇範本，並確認內容符合需求：</p>
-                <ul class="list-disc pl-6 space-y-1">
+              </details>
+              <details class="qa" id="faq-privacy">
+                <summary><h3>個資使用聲明需要修改嗎？</h3></summary>
+                <div class="qa-body">
+                  <p>
+                    需要確認。平台提供的是制式範本，請依活動<strong>實際收集的個資欄位</strong>修改內容，以符合個資法規。
+                  </p>
+                  <p>先依個資的使用方式選擇範本，再修改文字：</p>
+                  <ul>
                     <li>個資僅由主辦單位保存 (預設)</li>
                     <li>個資提供予合作機構</li>
                     <li>與第三方共同蒐集</li>
                   </ul>
-                <p>範本內容可自行修改。</p>
+                  <p>聲明固定顯示在報名表，無法關閉；報名者須主動勾選同意。</p>
                 </div>
-              </div>
-              <div class="field">
-                <h3>注意事項</h3>
-                <div class="field-body">
-                <p>預設關閉。啟用後，顯示於個資使用聲明上方。</p>
+              </details>
+              <details class="qa" id="faq-locked">
+                <summary><h3>活動結束後，還能修改內容或名單嗎？</h3></summary>
+                <div class="qa-body">
+                  <p>
+                    不能。超過活動結束時間後，活動內容與名單會<strong>鎖定</strong>，無法更改。
+                  </p>
+                  <p>資料保存期限內，仍可查詢與匯出名單。</p>
                 </div>
-              </div>
-              <div class="field">
-                <h3>備忘錄</h3>
-                <div class="field-body">
-                <p>預設關閉。僅供內部備註，不顯示在活動網頁。</p>
-                </div>
-              </div>
-            </div>
-            <p class="hidden text-base text-slate-500">
-              於後台「報名表內容」與「自訂欄位」中進行表單基本設定，決定審核機制、前台欄位樣式與重複報名規則：
-            </p>
-
-            <div class="hidden space-y-4">
-              <h3 class="text-lg font-bold text-slate-800">報名表頁基本設定</h3>
-              <div
-                class="overflow-x-auto border border-slate-200 rounded-2xl bg-white"
-              >
-                <table class="w-full text-base text-left">
-                  <thead
-                    class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200"
-                  >
-                    <tr>
-                      <th class="p-4 md:p-5 w-1/4">欄位</th>
-                      <th class="p-4 md:p-5">說明</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-slate-100 text-slate-600">
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td class="p-4 md:p-5 font-semibold">是否審核報名者</td>
-                      <td class="p-4 md:p-5">
-                        若要審核，報名者送出申請後會收到等待審核通知信、審核完成收到審核結果通知。
-                      </td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                      <td class="p-4 md:p-5 font-semibold">Banner 圖檔</td>
-                      <td class="p-4 md:p-5">
-                        若未上傳，將自動使用活動基本設定頁上傳的 Banner 圖檔。
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="hidden space-y-4 pt-4 border-t border-slate-100">
-              <h3 class="text-lg font-bold text-slate-800">預設報名資料欄位</h3>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div
-                  class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm"
-                >
-                  <span
-                    class="text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full"
-                    >重複報名限制 (唯一值)</span
-                  >
-                  <p class="mt-3 text-base text-slate-600 leading-relaxed">
-                    <strong>唯一值設定：</strong
-                    >可勾選多個欄位做唯一值交叉比對。系統會檢查報名資料是否在唯一值勾選欄位中<strong>完全相同</strong>，若完全相同將判定重複報名而予以阻擋。
+              </details>
+              <details class="qa" id="faq-retention">
+                <summary><h3>報名資料會保存多久？刪除後能復原嗎？</h3></summary>
+                <div class="qa-body">
+                  <p>
+                    預設保存 <strong>3 年</strong>，最少 1
+                    年，從活動結束日的次日起算。期滿後系統會自動刪除，後台名單、匯出報表與報名查詢都不再顯示。
+                  </p>
+                  <p>
+                    自動刪除滿 6
+                    個月後會永久刪除，<strong>無法還原</strong>。請在保存期滿前匯出名單。
                   </p>
                 </div>
-                <div
-                  class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm"
-                >
-                  <span
-                    class="text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full"
-                    >查詢識別欄位</span
-                  >
-                  <p class="mt-3 text-base text-slate-600 leading-relaxed">
-                    目前預設以<strong>手機號碼</strong>做為取得驗證碼與查詢報名結果的識別欄位。
+              </details>
+              <details class="qa" id="faq-utm">
+                <summary><h3>如何區分報名者來自哪個宣傳通路？</h3></summary>
+                <div class="qa-body">
+                  <p>
+                    在「發佈內容」為每個通路新增一組<strong>自訂網址參數</strong>，再把產生的網址提供給該通路。名單列表與匯出報表會顯示報名者使用的參數，不需要為每個通路各建一場活動。
                   </p>
+                  <ul>
+                    <li>參數只能使用英文、數字與底線，例如 udn_123。</li>
+                    <li>
+                      <strong>儲存或發佈後無法編輯或刪除</strong
+                      >，請先確認內容。
+                    </li>
+                    <li>報名流程中若跳轉到外部網頁，參數會中斷而無法記錄。</li>
+                  </ul>
                 </div>
-              </div>
-            </div>
-
-            <div class="hidden space-y-5 pt-4 border-t border-slate-100">
-              <div class="space-y-3">
-                <h3 class="text-lg font-bold text-slate-800">
-                  自訂報名資料欄位
-                </h3>
-                <p class="text-base text-slate-600 leading-relaxed">
-                  若要自訂問卷內容，將右側的項目拖曳至左側空白處，並可上下拖曳調整問題的排列順序。
-                </p>
-                <div
-                  class="overflow-x-auto border border-slate-200 rounded-2xl bg-white"
-                >
-                  <table class="w-full text-base text-left">
-                    <thead
-                      class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200"
-                    >
-                      <tr>
-                        <th class="p-4 md:p-5 w-1/3">問卷項目</th>
-                        <th class="p-4 md:p-5">說明</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 text-slate-600">
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">核取方塊群組</td>
-                        <td class="p-4 md:p-5">
-                          在一組選項中，「可多選」合適的選項
-                        </td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">日期欄位</td>
-                        <td class="p-4 md:p-5">填寫日期類型的資訊</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">Number</td>
-                        <td class="p-4 md:p-5">
-                          填寫數字或數量，並可設定區間及間隔
-                        </td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">單選群組</td>
-                        <td class="p-4 md:p-5">
-                          在一組選項中，「單選」合適的選項
-                        </td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">選擇</td>
-                        <td class="p-4 md:p-5">
-                          下拉選單方式「選擇其一」合適的選項
-                        </td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">文字欄位</td>
-                        <td class="p-4 md:p-5">
-                          適用於「簡答」相關問題，可設定文字長度
-                        </td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">文字區塊</td>
-                        <td class="p-4 md:p-5">
-                          適用於「詳答」相關問題，可設定文字長度、區塊行數
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div class="space-y-3">
-                <p class="text-base text-slate-600 leading-relaxed">
-                  在問卷項目右上角點擊「編輯」按鈕後，可以設定該項目的內容。
-                </p>
-                <div
-                  class="overflow-x-auto border border-slate-200 rounded-2xl bg-white"
-                >
-                  <table class="w-full text-base text-left">
-                    <thead
-                      class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200"
-                    >
-                      <tr>
-                        <th class="p-4 md:p-5 w-1/3">欄位</th>
-                        <th class="p-4 md:p-5">說明</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 text-slate-600">
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">必要的</td>
-                        <td class="p-4 md:p-5">勾選後為「必填欄位」</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">標籤</td>
-                        <td class="p-4 md:p-5">項目名稱</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">描述</td>
-                        <td class="p-4 md:p-5">說明資訊</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">Inline</td>
-                        <td class="p-4 md:p-5">勾選後，選項排列於同一行</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">選項</td>
-                        <td class="p-4 md:p-5">
-                          左欄為網頁顯示的選項、右欄為匯出報表的標題
-                          (必填相同內容)
-                        </td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">占位符</td>
-                        <td class="p-4 md:p-5">可設定提醒輸入內容</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">Value</td>
-                        <td class="p-4 md:p-5">可預設數量 / 文字</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">Min / Max</td>
-                        <td class="p-4 md:p-5">可設定數值區間</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">Step</td>
-                        <td class="p-4 md:p-5">數值間隔</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">格式</td>
-                        <td class="p-4 md:p-5">可自行設定欄位類型</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">最大長度</td>
-                        <td class="p-4 md:p-5">可限制輸入字數</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">Rows</td>
-                        <td class="p-4 md:p-5">可調整行數</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div class="space-y-3">
-                <h3 class="text-lg font-bold text-slate-800">其他相關訊息</h3>
-                <div
-                  class="overflow-x-auto border border-slate-200 rounded-2xl bg-white"
-                >
-                  <table class="w-full text-base text-left">
-                    <thead
-                      class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200"
-                    >
-                      <tr>
-                        <th class="p-4 md:p-5 w-1/3">欄位</th>
-                        <th class="p-4 md:p-5">說明</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 text-slate-600">
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">報名者意見欄</td>
-                        <td class="p-4 md:p-5">可提供報名者填寫意見回饋</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">注意事項</td>
-                        <td class="p-4 md:p-5">
-                          可輸入要特別提醒報名者送出申請時的注意內容，限輸入 900
-                          字
-                        </td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">個資使用聲明</td>
-                        <td class="p-4 md:p-5">
-                          預設三種範本，可自行修改內容。請依收集個資的形式選擇適合的個資聲明範本，並請注意範本內容是否完全符合需求。
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+              </details>
             </div>
           </div>
 
-          <div id="sec-email" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">Email 通知信設定</h2>
-            <p class="text-base text-slate-600">系統依活動類型，在各階段自動寄送對應的通知信：</p>
-            <div class="fields">
-              <div class="field">
-                <h3>免費免審核</h3>
-                <div class="field-body">
-                <ol class="flow " aria-label="免費免審核通知信寄送流程">
-                  <li><small>報名完成</small><strong>報名成功通知信</strong></li>
-                </ol>
-                </div>
-              </div>
-              <div class="field">
-                <h3>免費要審核</h3>
-                <div class="field-body">
-                <ol class="flow " aria-label="免費要審核通知信寄送流程">
-                  <li><small>送出報名表</small><strong>等待審核通知信</strong></li>
-                  <li><small>審核通過</small><strong>審核報名成功通知信</strong></li>
-                </ol>
-                <p>審核未通過：寄送<strong>審核不通過通知信</strong>。</p>
-                </div>
-              </div>
-              <div class="field">
-                <h3>付費免審核</h3>
-                <div class="field-body">
-                <ol class="flow " aria-label="付費免審核通知信寄送流程">
-                  <li><small>報名當下未完成付款</small><strong>付款通知信</strong></li>
-                  <li><small>付款完成</small><strong>報名成功通知信</strong></li>
-                </ol>
-                </div>
-              </div>
-              <div class="field">
-                <h3>付費要審核</h3>
-                <div class="field-body">
-                <ol class="flow " aria-label="付費要審核通知信寄送流程">
-                  <li><small>送出報名表</small><strong>等待審核通知信</strong></li>
-                  <li><small>審核通過</small><strong>審核報名成功通知信 (內含付款連結)</strong></li>
-                  <li><small>付款完成</small><strong>報名成功通知信</strong></li>
-                </ol>
-                <p>審核未通過：寄送<strong>審核不通過通知信</strong>。</p>
-                </div>
-              </div>
-            </div>
-            <h3 class="text-lg font-bold text-slate-800 pt-2">可用的動態變數</h3>
-            <p class="text-base text-slate-600">編輯通知信時點擊動態變數按鈕，系統會在編輯位置插入代碼，寄送時自動替換為實際內容。</p>
-            <div class="overflow-x-auto border border-slate-200 rounded-2xl bg-white">
-              <table class="w-full text-base text-left keep">
-                <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
-                  <tr>
-                    <th scope="col" class="p-4 md:p-5">變數內容</th>
-                    <th scope="col" class="p-4 md:p-5">變數代碼</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-600">
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">姓名</td>
-                    <td class="p-4 md:p-5"><code>%&lt;user_name&gt;</code></td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">電話 / 手機號碼</td>
-                    <td class="p-4 md:p-5"><code>%&lt;phone&gt;</code></td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">報到序號</td>
-                    <td class="p-4 md:p-5"><code>%&lt;signup_serial&gt;</code></td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">平台 QR Code</td>
-                    <td class="p-4 md:p-5"><code>%&lt;qrcode_url&gt;</code></td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">展館 QR Code (須啟用展場入場登錄)</td>
-                    <td class="p-4 md:p-5"><code>%&lt;taitra_qrcode_url&gt;</code></td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">報名日期</td>
-                    <td class="p-4 md:p-5"><code>%&lt;signup_date&gt;</code></td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">活動名稱</td>
-                    <td class="p-4 md:p-5"><code>%&lt;activity_name&gt;</code></td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">報名開始日期</td>
-                    <td class="p-4 md:p-5"><code>%&lt;signup_start_date&gt;</code></td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">報名結束日期</td>
-                    <td class="p-4 md:p-5"><code>%&lt;signup_end_date&gt;</code></td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">活動開始日期</td>
-                    <td class="p-4 md:p-5"><code>%&lt;activity_start_date&gt;</code></td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">活動結束日期</td>
-                    <td class="p-4 md:p-5"><code>%&lt;activity_end_date&gt;</code></td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">活動連結</td>
-                    <td class="p-4 md:p-5"><code>%&lt;activity_url&gt;</code></td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">報名查詢</td>
-                    <td class="p-4 md:p-5"><code>%&lt;signup_query_url&gt;</code></td>
-                  </tr>
-                  <tr>
-                    <td class="p-4 md:p-5 font-semibold">付款連結</td>
-                    <td class="p-4 md:p-5"><code>%&lt;paypage_url&gt;</code></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div id="sec-products" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">商品管理</h2>
-            <p class="text-base text-slate-600">
-              付費活動須於「商品管理」新增商品。新增後，系統會自動在行動支付支援平台 (金流平台) 建立相同商品並取得商品 ID，不需另外至該平台新增。
-            </p>
-                <ol
-                  class="list-decimal pl-6 text-base text-slate-600 space-y-3"
-                >
-                  <li>
-                    至活動報名平台主選單「付費管理」 &gt; 「商品管理」 &gt;
-                    選擇活動，點擊「管理」按鈕 &gt; 點擊「新增商品」按鈕。
-                  </li>
-                  <li>新增商品資訊欄位設定：</li>
-                </ol>
-                <div
-                  class="overflow-x-auto border border-slate-200 rounded-2xl bg-white"
-                >
-                  <table class="w-full text-base text-left">
-                    <thead
-                      class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200"
-                    >
-                      <tr>
-                        <th class="p-4 md:p-5 w-1/4">欄位</th>
-                        <th class="p-4 md:p-5">說明</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 text-slate-600">
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">商品名稱</td>
-                        <td class="p-4 md:p-5">必填，上限 50 字，顯示於活動頁面</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">商品說明</td>
-                        <td class="p-4 md:p-5">選填，上限 512 字，顯示於活動頁面 (建議輸入內容，幫助報名者理解商品)</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">價格</td>
-                        <td class="p-4 md:p-5">
-                          <ul class="list-disc pl-5 space-y-1">
-                            <li>必填，限輸入正整數</li>
-                            <li>金額會影響可用的付款方式，上限請見<a href="#sec-payment-methods">支援的付款方式</a></li>
-                          </ul>
-                        </td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">課稅別 (含稅)</td>
-                        <td class="p-4 md:p-5">必填，應稅 (預設) 或免稅</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">金流專案</td>
-                        <td class="p-4 md:p-5">選擇此商品的交易隸屬於所屬單位的哪個金流平台專案</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">上架日期</td>
-                        <td class="p-4 md:p-5">
-                          <ul class="list-disc pl-5 space-y-1">
-                            <li>必填，選擇日期與時間</li>
-                            <li>若未到上架時間，活動網頁的商品下拉選單不顯示此商品</li>
-                          </ul>
-                        </td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">下架日期</td>
-                        <td class="p-4 md:p-5">必填，預設帶入活動結束時間，可自行調整</td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">是否為主商品</td>
-                        <td class="p-4 md:p-5">必填，是 (預設) 或否</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-          </div>
-
-          <div id="sec-publish" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">發佈內容設定</h2>
-            <div class="fields">
-              <div class="field">
-                <h3>發佈與報名啟用</h3>
-                <div class="field-body">
-                  <div class="alert"><p><strong>報名啟用預設為停用</strong>，須切換為啟用，報名者才能開始報名；停用時，即使在啟用時間內也不開放報名。</p></div>
-                <ul class="list-disc pl-6 space-y-1">
-                  <li>
-                    發佈後，可於「發佈內容」取得以下網址：
-                    <ul class="mt-1 list-disc pl-6 space-y-1">
-                      <li>活動頁網址：活動網頁的首頁，用於對外宣傳。</li>
-                      <li>報名頁網址：活動的報名表單頁。</li>
-                      <li>填寫報名表頁網址：供 O2O 設定使用，讓 udn 會員登入後進入報名表單。</li>
-                    </ul>
-                  </li>
-                  <li>設定啟用時間：系統接受送出報名表的時間，預設為報名開始與結束時間。</li>
-                </ul>
-                </div>
-              </div>
-              <div class="field" id="sec-utm">
-                <h3>自訂網址參數</h3>
-                <div class="field-body">
-                  <div class="alert"><p><strong>儲存或發佈後，網址參數無法編輯或刪除</strong>，請先確認內容再儲存。</p></div>
-                <ul class="list-disc pl-6 space-y-1">
-                  <li>
-                    可依照投放通路自訂網址參數，用於區分報名者來源，不需為每個通路各建立一場活動。
-                  </li>
-                  <li>
-                    參數請以英文與數字組成，例如 udn123 或 udn_123；除底線外，不可包含空格或其他符號。可於備註欄註記該參數用於哪個通路。
-                  </li>
-                  <li>
-                    儲存或發佈後，每組參數會產生對應的活動網址。報名者經此網址完成報名後，名單列表與匯出報表會顯示該網址參數。
-                  </li>
-                  <li>
-                    若報名流程中有跳轉到外部網頁，自訂網址參數會中斷而無法記錄。
-                  </li>
-                </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="sec-config-publish" class="hidden scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">發布內容設定</h2>
-            <div
-              class="scroll-mt-24 p-6 bg-white border border-slate-200 rounded-3xl shadow-sm space-y-3"
-            >
-              <h3 class="text-lg font-bold text-slate-800">自訂網址參數</h3>
-              <ul class="list-disc pl-6 space-y-2 text-base text-slate-600">
-                <li>可依照網址投放需求自訂網址參數。</li>
-                <li>
-                  儲存或發佈後將產生一組新的活動網址，每一個活動頁面都會加上自訂的參數，並可透過名單列表檢視報名者來源網站。
-                </li>
-                <li>
-                  若報名流程中有跳轉到外部網頁，自訂網址參數會中斷而無法紀錄。
-                </li>
-              </ul>
-            </div>
-            <div class="hidden space-y-5">
-              <div class="space-y-3">
-                <h3 class="text-lg font-bold text-slate-800">設定啟用時間</h3>
-                <div
-                  class="overflow-x-auto border border-slate-200 rounded-2xl bg-white"
-                >
-                  <table class="w-full text-base text-left">
-                    <thead
-                      class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200"
-                    >
-                      <tr>
-                        <th class="p-4 md:p-5 w-1/3">欄位</th>
-                        <th class="p-4 md:p-5">說明</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 text-slate-600">
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">設定啟用時間</td>
-                        <td class="p-4 md:p-5">
-                          系統開放接受報名者送出報名表的時間
-                        </td>
-                      </tr>
-                      <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="p-4 md:p-5 font-semibold">報名啟用</td>
-                        <td class="p-4 md:p-5">
-                          如勾選不啟用，無論是否為設定的啟用時間內，系統不會開放接受報名申請
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div
-                class="scroll-mt-24 p-6 bg-white border border-slate-200 rounded-3xl shadow-sm space-y-3"
-              >
-                <h3 class="text-lg font-bold text-slate-800">自訂網址參數</h3>
-                <p class="text-base text-slate-600 leading-relaxed">
-                  可依照網址投放需求自訂網址參數。
-                </p>
-                <p class="text-base text-slate-600 leading-relaxed">
-                  儲存或發佈後將產生一組新的活動網址，每一個活動頁面都會加上自訂的參數，並可透過名單列表檢視報名者來源網站。
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div id="sec-tracking" class="hidden scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">設定網頁追蹤碼</h2>
-            <div
-              class="p-6 bg-white border border-slate-200 rounded-3xl shadow-sm space-y-4"
-            >
-              <h4 class="text-lg font-bold text-slate-800">代碼埋設方法</h4>
-              <ol
-                class="list-decimal pl-6 space-y-2 text-base text-slate-600 leading-relaxed"
-              >
-                <li>
-                  <strong>設定位置：</strong>「活動管理」 &gt; 新增/編輯活動
-                  &gt; 活動內容頁籤 &gt; 活動基本設定之「新增追蹤碼」。
-                </li>
-                <li>
-                  <strong>GTM 埋設方法：</strong>複製 GTM 提供的容器代碼，將
-                  <code>&lt;script&gt;</code> 部分貼在頁首 (head) 欄位，將
-                  <code>&lt;noscript&gt;</code> 貼在內容 (body) 欄位。
-                </li>
-                <li>
-                  <strong>GA 與 FB Pixel：</strong
-                  >一律直接複製完整追蹤碼貼在頁首 (head) 欄位中。
-                </li>
-              </ol>
-            </div>
-          </div>
-
-          <div
-            id="sec-qrcode-integration"
-            class="hidden scroll-mt-24 space-y-4"
-          >
-            <h2 class="text-2xl font-bold text-slate-800">
-              第三方 QR code 設定
+          <div id="faq-list">
+            <h2 class="cat-title">
+              <span class="icon" aria-hidden="true"
+                ><i class="fa-solid fa-qrcode"></i></span
+              >名單與報到
             </h2>
-            <div
-              class="p-6 bg-white border border-slate-200 rounded-3xl shadow-sm space-y-4"
-            >
-              <ul class="list-disc pl-6 text-base text-slate-600 space-y-2">
-                <li>
-                  <strong>CSV 上傳規範：</strong>檔案僅會讀取
-                  <strong>A 欄</strong>，其 A1 為標題（如「序號」），序號從 A2
-                  開始依序往下排列。
-                </li>
-                <li>
-                  啟用此功能後，前台之報名成功與查詢報名結果頁面，將僅顯示第三方提供的
-                  QR Code。
-                </li>
-              </ul>
+            <div class="faq">
+              <details class="qa" id="faq-export">
+                <summary><h3>為什麼看不到「匯出 Excel」按鈕？</h3></summary>
+                <div class="qa-body">
+                  <p>
+                    表示你的帳號沒有這場活動的匯出權限。請在「活動管理」編輯該活動，到「活動管理人員」為需要匯出的人員開啟權限。
+                  </p>
+                </div>
+              </details>
+              <details class="qa" id="faq-export-fail">
+                <summary><h3>匯出名單失敗怎麼辦？</h3></summary>
+                <div class="qa-body">
+                  <p>通常是資料量較大而逾時，請分批重新匯出：</p>
+                  <ul>
+                    <li>匯出單一活動：縮短日期範圍。</li>
+                    <li>批次匯出多個活動：減少勾選的活動數量。</li>
+                  </ul>
+                  <p>報表在背景產生，完成後請到「查看匯出紀錄」下載。</p>
+                </div>
+              </details>
+              <details class="qa" id="faq-resend">
+                <summary><h3>報名者沒收到通知信，如何重發？</h3></summary>
+                <div class="qa-body">
+                  <p>在「名單與報到管理」找到該報名者，依情況選擇：</p>
+                  <div class="overflow-x-auto">
+                    <table class="keep">
+                      <thead>
+                        <tr>
+                          <th scope="col">要重發的內容</th>
+                          <th scope="col">使用功能</th>
+                          <th scope="col">條件</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>報名成功通知信</td>
+                          <td>重發憑證信</td>
+                          <td>付費活動須已完成付款</td>
+                        </tr>
+                        <tr>
+                          <td>付款連結</td>
+                          <td>重發付款通知</td>
+                          <td>等待付款或付款失敗，且報名未超過 30 天</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p>
+                    需審核的活動，重發付款通知前請先確認審核狀態為「已通過」。報名者須曾進入付款頁面並產生訂單編號，才能重發付款通知。
+                  </p>
+                </div>
+              </details>
+              <details class="qa" id="faq-manual">
+                <summary><h3>如何幫電話或現場報名的人新增資料？</h3></summary>
+                <div class="qa-body">
+                  <p>
+                    在「名單與報到管理」使用「手動報名」新增。付費活動請另外確認：
+                  </p>
+                  <ul>
+                    <li>
+                      <strong>需要報名者付款</strong
+                      >：「是否需要發送付款連結」選「是」(預設為否)。
+                    </li>
+                    <li>
+                      <strong>不需報名者付款</strong
+                      >：「公關券」選「是」(預設為否)。
+                    </li>
+                  </ul>
+                </div>
+              </details>
+              <details class="qa" id="faq-cancel">
+                <summary><h3>取消報名和刪除有什麼不同？</h3></summary>
+                <div class="qa-body">
+                  <div class="overflow-x-auto">
+                    <table class="keep">
+                      <thead>
+                        <tr>
+                          <th scope="col"></th>
+                          <th scope="col">取消報名</th>
+                          <th scope="col">刪除</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>名單列表</td>
+                          <td>保留，狀態為「已取消報名」</td>
+                          <td>從列表移除</td>
+                        </tr>
+                        <tr>
+                          <td>活動成效統計的報名總人數</td>
+                          <td>仍計入</td>
+                          <td>不計入</td>
+                        </tr>
+                        <tr>
+                          <td>報名者的報名查詢</td>
+                          <td>查不到</td>
+                          <td>查不到</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p>
+                    取消報名會釋出名額，且<strong>無法復原</strong>，須重新報名才能參加。
+                  </p>
+                  <p>
+                    付費活動取消報名後，須另外申請退款，請見<a
+                      href="#faq-auto-refund"
+                      >取消報名後會自動退款嗎</a
+                    >。
+                  </p>
+                </div>
+              </details>
+              <details class="qa" id="faq-qr">
+                <summary><h3>現場 QR Code 掃不到怎麼辦？</h3></summary>
+                <div class="qa-body">
+                  <p>
+                    先改為輸入<strong>報名序號</strong>，再點擊「確認報到」，即可完成報到。
+                  </p>
+                  <p>常見原因：</p>
+                  <ul>
+                    <li>相機預設為關閉，須先在「QR Code 報到」開啟。</li>
+                    <li>
+                      掃描的是展館 QR Code。平台只能掃描平台發放的 QR Code，<a
+                        href="#faq-venue"
+                        >展館 QR Code</a
+                      >
+                      須在展館閘門使用。
+                    </li>
+                  </ul>
+                  <p>若顯示「已掃描過」，表示該序號已經完成報到。</p>
+                </div>
+              </details>
+              <details class="qa" id="faq-venue">
+                <summary>
+                  <h3>活動使用展館閘門入場，QR Code 要怎麼設定？</h3>
+                </summary>
+                <div class="qa-body">
+                  <p>
+                    編輯活動時，啟用「展場入場登錄」(預設停用)，再依下列步驟設定：
+                  </p>
+                  <ol>
+                    <li>
+                      向展館取得入場序號，整理成 CSV 檔：A1 為欄位標題，自 A2
+                      起每列一筆序號，中間不可有空行。
+                    </li>
+                    <li>
+                      上傳 CSV
+                      檔，系統會自動將序號綁定至報名者。可多次上傳，新序號會累加。
+                    </li>
+                    <li>報名者以展館 QR Code 在閘門掃描入場。</li>
+                  </ol>
+                  <div class="alert">
+                    <p>
+                      <strong>展館的掃碼資料不會匯入平台</strong
+                      >，平台上的報到狀態不會更新。
+                    </p>
+                  </div>
+                  <p>
+                    啟用後，報名完成頁與報名查詢結果頁會改為顯示展館 QR
+                    Code；序號尚未綁定時不會顯示。
+                  </p>
+                  <p>
+                    若要在 Email 通知信中附上展館 QR Code，請插入變數
+                    <code>%&lt;taitra_qrcode_url&gt;</code>。
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div id="faq-pay">
+            <h2 class="cat-title">
+              <span class="icon" aria-hidden="true"
+                ><i class="fa-solid fa-credit-card"></i></span
+              >付款與發票
+            </h2>
+            <div class="faq">
+              <details class="qa" id="faq-expired">
+                <summary><h3>報名者的繳費代碼過期了怎麼辦？</h3></summary>
+                <div class="qa-body">
+                  <p>
+                    ATM 轉帳與超商代碼須在取得後 7
+                    天內繳費。過期時，依報名後經過的天數處理：
+                  </p>
+                  <ul>
+                    <li>
+                      <strong>30 天內</strong
+                      >：在「名單與報到管理」點擊「重發付款通知」，報名者即可重新取得繳費代碼。
+                    </li>
+                    <li>
+                      <strong>超過 30 天</strong
+                      >：付款連結已失效。請先刪除原報名資料，再請報名者重新報名，否則可能被判定為重複報名。
+                    </li>
+                  </ul>
+                </div>
+              </details>
+              <details class="qa" id="faq-limit">
+                <summary><h3>為什麼付款頁沒有 ATM 或超商代碼？</h3></summary>
+                <div class="qa-body">
+                  <p>付款金額超過該付款方式的單筆上限時，就不會顯示：</p>
+                  <div class="overflow-x-auto">
+                    <table class="keep">
+                      <thead>
+                        <tr>
+                          <th scope="col">付款方式</th>
+                          <th scope="col">單筆上限</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>超商代碼繳費</td>
+                          <td>20,000 元</td>
+                        </tr>
+                        <tr>
+                          <td>ATM 轉帳</td>
+                          <td>49,999 元</td>
+                        </tr>
+                        <tr>
+                          <td>信用卡</td>
+                          <td>199,999 元</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+              <details class="qa" id="faq-invoice">
+                <summary><h3>如何取得三聯式 (統編) 發票？</h3></summary>
+                <div class="qa-body">
+                  <p>
+                    平台開立的都是<strong>電子發票</strong>。需要三聯式發票時，報名者可從
+                    ezPay 的發票開立通知信點擊「發票明細」，至 ezPay 網站列印。
+                  </p>
+                  <p>
+                    <strong>付款時沒有填寫統編</strong
+                    >：請報名者聯絡營運單位，再由營運單位聯絡行動發展部處理。
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div id="faq-refund">
+            <h2 class="cat-title">
+              <span class="icon" aria-hidden="true"
+                ><i class="fa-solid fa-rotate-left"></i></span
+              >退款
+            </h2>
+            <div class="faq">
+              <details class="qa" id="faq-auto-refund">
+                <summary><h3>取消報名後會自動退款嗎？</h3></summary>
+                <div class="qa-body">
+                  <p>不會。<strong>取消報名與退款須分別處理</strong>：</p>
+                  <ul>
+                    <li>
+                      退款：Email 通知行動發展部辦理 (<a
+                        href="#sec-tpl-refund-email"
+                        >退款 Email 範本</a
+                      >)。
+                    </li>
+                    <li>
+                      取消報名：營運單位在「名單與報到管理」操作，系統才會釋出名額。
+                    </li>
+                  </ul>
+                  <p>同樣地，完成退款也不會自動取消報名。</p>
+                </div>
+              </details>
+              <details class="qa" id="faq-refund-type">
+                <summary><h3>退款要走線上還是線下？</h3></summary>
+                <div class="qa-body">
+                  <div class="overflow-x-auto">
+                    <table class="keep">
+                      <thead>
+                        <tr>
+                          <th scope="col">付款方式</th>
+                          <th scope="col">付款後 60 天內</th>
+                          <th scope="col">超過 60 天</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>信用卡、Google Pay、Apple Pay、Line Pay</td>
+                          <td>線上退款</td>
+                          <td>線下退款</td>
+                        </tr>
+                        <tr>
+                          <td>ATM 轉帳、超商代碼繳費</td>
+                          <td>線下退款</td>
+                          <td>線下退款</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p>
+                    兩種方式都要寄 Email
+                    通知行動發展部；線下退款另須報名者填寫退款同意書，並由營運單位發起電子公文。
+                  </p>
+                  <p>
+                    線下退款步驟：<a href="#faq-refund-offline"
+                      >線下退款要怎麼申請</a
+                    >
+                  </p>
+                </div>
+              </details>
+              <details class="qa" id="faq-refund-offline">
+                <summary><h3>線下退款要怎麼申請？</h3></summary>
+                <div class="qa-body">
+                  <ol>
+                    <li>
+                      請報名者填寫<a href="#sec-tpl-attachments">退款同意書</a
+                      >並提供所需文件，以正本或 Email 回傳。
+                    </li>
+                    <li>
+                      收到後發起<a href="#sec-tpl-refund-doc">線下退款公文</a
+                      >，並同時寄<a href="#sec-tpl-refund-email">退款 Email</a>
+                      通知行動發展部。
+                    </li>
+                    <li>
+                      行動發展部核對文件、執行退款註記，並在公文附上折讓單與收款人資料等文件。
+                    </li>
+                    <li>
+                      營運單位將黏貼單交給行動發展部，由財務窗口匯款。內部單位自行列印黏貼單即可；外部單位須填妥，並附上折讓單與收款人資料。
+                    </li>
+                  </ol>
+                  <p>
+                    收款帳戶若非台灣銀行，會收取 30
+                    元匯款手續費。若由營運單位吸收，請在公文中註明。
+                  </p>
+                  <p>有緊急退款需求時，請事先向行動發展部提出。</p>
+                </div>
+              </details>
+              <details class="qa" id="faq-refund-time">
+                <summary><h3>申請退款後，多久會處理？</h3></summary>
+                <div class="qa-body">
+                  <ul>
+                    <li>
+                      <strong>線上退款</strong
+                      >：行動發展部於每週五或當月月底統一處理。
+                    </li>
+                    <li>
+                      <strong>線下退款</strong>：每月 15
+                      日前提供退款文件，約於當月 27
+                      日退款，遇假日或特殊狀況順延。
+                    </li>
+                  </ul>
+                  <p>
+                    剛完成的交易無法立即線上退款：當日 21:00 以前的交易，隔日
+                    12:00 後才可退款；21:00 以後的交易，後日 12:00 後才可退款。
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div id="faq-apply">
+            <h2 class="cat-title">
+              <span class="icon" aria-hidden="true"
+                ><i class="fa-solid fa-file-signature"></i></span
+              >申請與費用
+            </h2>
+            <div class="faq">
+              <details class="qa" id="faq-account">
+                <summary><h3>第一次使用，如何申請帳號？</h3></summary>
+                <div class="qa-body">
+                  <p>
+                    請發起電子公文申請使用權限；外部單位還須另外簽立平台使用合約。
+                  </p>
+                  <p>向行動發展部窗口申請時，請附上以下資訊：</p>
+                  <div class="copy-box">
+                    <pre id="apply-template">
+* 姓名：
+* 單位：
+* 角色權限： (平台使用者 / 進場管理)
+* Gmail 帳號：</pre
+                    >
+                    <button
+                      type="button"
+                      onclick="copyToClipboard('apply-template', this)"
+                      class="bg-primary-700 hover:bg-primary-800 text-white text-sm font-bold py-2 px-4 rounded-xl"
+                    >
+                      <i class="fa-solid fa-copy mr-1.5"></i> 複製
+                    </button>
+                  </div>
+                  <ul>
+                    <li>
+                      <strong>平台使用者</strong
+                      >：建立活動、管理名單與付費，適合 PM 以上人員。
+                    </li>
+                    <li>
+                      <strong>進場管理</strong
+                      >：只能做現場報到，適合現場支援人員與工讀生。
+                    </li>
+                  </ul>
+                  <p>登入須使用 Gmail 帳號 (@gmail.com 或 @udngroup.com)。</p>
+                </div>
+              </details>
+              <details class="qa" id="faq-doc">
+                <summary>
+                  <h3>辦活動前要發公文，還是寄 Email 就好？</h3>
+                </summary>
+                <div class="qa-body">
+                  <p>
+                    所有活動都要在<strong>活動前一週</strong>寄 Email
+                    通知行動發展部。付費活動，或有使用簡訊功能的活動，還要另外發起電子公文。
+                  </p>
+                  <div class="overflow-x-auto">
+                    <table class="keep">
+                      <thead>
+                        <tr>
+                          <th scope="col">活動類型</th>
+                          <th scope="col">Email 通知</th>
+                          <th scope="col">電子公文</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>免費活動，不使用簡訊</td>
+                          <td>需要</td>
+                          <td>不需要</td>
+                        </tr>
+                        <tr>
+                          <td>免費活動，使用簡訊</td>
+                          <td>需要</td>
+                          <td>需要</td>
+                        </tr>
+                        <tr>
+                          <td>付費活動</td>
+                          <td>需要</td>
+                          <td>需要</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p>
+                    範本：<a href="#sec-tpl-active-email">Email 通知信</a>、<a
+                      href="#sec-tpl-active-doc-udn"
+                      >起案公文 (聯合報)</a
+                    >、<a href="#sec-tpl-active-doc-non-udn"
+                      >起案公文 (非聯合報)</a
+                    >
+                  </p>
+                </div>
+              </details>
+              <details class="qa" id="faq-payout">
+                <summary><h3>付費活動結束後，如何請款？</h3></summary>
+                <div class="qa-body">
+                  <ol>
+                    <li>行動發展部於每月月初提供上月對帳單。</li>
+                    <li>營運單位確認金額無誤後，發起電子公文申請撥款。</li>
+                    <li>將發票或黏貼憑證單等財務文件交給行動發展部。</li>
+                  </ol>
+                </div>
+              </details>
+              <details class="qa" id="faq-fees">
+                <summary><h3>平台會收取哪些費用？</h3></summary>
+                <div class="qa-body">
+                  <p>
+                    平台使用費目前為年費優惠價 0 元。其他費用依實際使用計算：
+                  </p>
+                  <div class="overflow-x-auto">
+                    <table class="keep">
+                      <thead>
+                        <tr>
+                          <th scope="col">費用</th>
+                          <th scope="col">收費標準</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>信用卡 (國內卡)、Apple Pay、Google Pay</td>
+                          <td>1.68%</td>
+                        </tr>
+                        <tr>
+                          <td>信用卡 (國外卡)</td>
+                          <td>3%</td>
+                        </tr>
+                        <tr>
+                          <td>Line Pay</td>
+                          <td>1.995%</td>
+                        </tr>
+                        <tr>
+                          <td>ATM 轉帳</td>
+                          <td>5 元</td>
+                        </tr>
+                        <tr>
+                          <td>超商代碼繳費</td>
+                          <td>23 元</td>
+                        </tr>
+                        <tr>
+                          <td>發票開立</td>
+                          <td>1.2 元 / 張</td>
+                        </tr>
+                        <tr>
+                          <td>簡訊發送</td>
+                          <td>0.82 ~ 0.85 元 / 則，每則上限 67 字，僅限國內</td>
+                        </tr>
+                        <tr>
+                          <td>線下退款匯款</td>
+                          <td>30 元 / 筆，收款帳戶為台灣銀行則免收</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p>
+                    前五項為金流交易手續費，與發票開立費都只有付費活動需要支付；稅金及相關衍生費用另依實際支出計算。
+                  </p>
+                  <p>
+                    退款時，線上金流會依退款金額比例退回手續費；ATM、超商代碼的手續費與發票開立費不會退回。
+                  </p>
+                </div>
+              </details>
+              <details class="qa" id="faq-login">
+                <summary><h3>登入後看不到資料怎麼辦？</h3></summary>
+                <div class="qa-body">
+                  <p>可能是公司的防毒軟體或防火牆阻擋，請聯繫 IT 協助排除。</p>
+                  <p>
+                    若只是看不到某一場活動，請確認自己是否已加入該活動的管理人員，平台只會顯示自己名下的活動。
+                  </p>
+                </div>
+              </details>
             </div>
           </div>
         </section>
 
-        <!-- 章節：報名與現場管理 -->
-        <section id="section-operate" class="space-y-12 mt-16 pt-16 border-t border-slate-200">
-          <h1 class="text-3xl font-bold text-slate-900 border-b border-slate-200 pb-5">報名與現場管理</h1>
-
-          <div id="sec-list-checkin-management" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">名單與報到管理</h2>
-            <div class="fields">
-              <div class="field" id="field-export">
-                <h3>匯出報名資訊</h3>
-                <div class="field-body">
-                <p>選擇起迄日後匯出，完成後至「查看匯出紀錄」下載檔案。</p>
-                <p>看不到「匯出 Excel」按鈕，表示沒有匯出權限，請至活動管理的<a href="#field-managers">活動管理人員</a>開啟。</p>
-                <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>報表於背景產生。資料量較大時可能因逾時而匯出失敗，請縮短日期範圍後重新匯出。</li>
-                    <li>系統會記錄每次匯出的人員與時間，供安全稽核。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-              <div class="field">
-                <h3>取消報名與刪除</h3>
-                <div class="field-body">
-                <ul class="list-disc pl-6 space-y-1">
-                    <li><strong>取消報名</strong>：釋出名額，且無法復原，須重新報名才能參加。</li>
-                    <li><strong>刪除</strong>：該筆資料會自名單列表移除。</li>
-                  </ul>
-                <p><strong>付費活動取消報名不會自動退款</strong>，須另外<a href="#sec-refund-flows">申請退款</a>。</p>
-                <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>取消後，狀態變更為「已取消報名」。</li>
-                    <li>取消報名或刪除後，報名者無法在活動網頁的「報名查詢」查到報名資料。</li>
-                    <li>活動成效統計的報名總人數包含已取消報名者，不包含已刪除者。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-              <div class="field">
-                <h3>手動報到與取消報到</h3>
-                <div class="field-body">
-                <p>點擊「手動報到」並確認後，變更為「已報到」並記錄時間；點擊「取消報到」可恢復為「未報到」。</p>
-                </div>
-              </div>
-              <div class="field">
-                <h3>重發通知信</h3>
-                <div class="field-body">
-                <ul class="list-disc pl-6 space-y-1">
-                    <li><strong>重發憑證信</strong>：重新發送報名成功通知信。付費活動須完成付款。</li>
-                    <li><strong>重發付款通知</strong>：重新發送付款連結，限等待付款或付款失敗時使用。</li>
-                  </ul>
-                <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>需審核的活動，重發付款通知前請先確認審核狀態為「已通過」。</li>
-                    <li>報名者操作至付款頁面、產生訂單編號後，才可重發付款通知。</li>
-                    <li>報名後超過 30 天未付款則無法重發，處理方式請見<a href="#sec-payment-invoice">付款與發票</a>。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-              <div class="field">
-                <h3>審核報名者</h3>
-                <div class="field-body">
-                <p>點擊審核列表按鈕 (會顯示待審核人數)，單筆或批次選擇是否通過。</p>
-                <p>通過後，免費活動即完成報名；付費活動會寄出付款連結，付款後才算完成。</p>
-                <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>審核列表按鈕僅在需要審核的活動顯示。</li>
-                    <li>判定不通過時可記錄原因 (選填)；批次不通過時，所選名單會記錄相同原因。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-              <div class="field">
-                <h3>查看報名資料</h3>
-                <div class="field-body">
-                <p>可查看或編輯報名資料、報名表內容與其他相關訊息。</p>
-                <p>備註會顯示在現場掃描畫面 (報名者看不到)，可用文字顏色標示 VIP 等特殊對象。</p>
-                <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>備註文字顏色：黑色 (預設)、紅色、藍色、綠色。</li>
-                    <li>付費活動的付款訂單編號，可於「其他相關訊息」頁籤查看。</li>
-                    <li>報名者操作至付款頁面時，才會產生訂單編號 (即行動支付支援平台的產品訂單編號)。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-              <div class="field">
-                <h3>手動報名 (新增報名者)</h3>
-                <div class="field-body">
-                <p>用於新增非線上管道的報名者。付費活動請確認以下兩項：</p>
-                <ul class="list-disc pl-6 space-y-1">
-                    <li>需要報名者付款：「是否需要發送付款連結」選「是」 (預設為否)。</li>
-                    <li>不需報名者付款：「公關券」選「是」 (預設為否)。</li>
-                  </ul>
-                <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>報名方式：電話報名、現場報名、Email 報名、其他。</li>
-                    <li>免費活動也可選擇公關券，但僅供記錄，名單列表不顯示。</li>
-                  </ul>
-                </details>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="sec-participants" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">活動名單批次匯出</h2>
-            <div class="p-6 bg-white border border-slate-200 rounded-2xl text-base text-slate-600 field-body">
-              <p>搜尋並勾選活動後，點擊「批次匯出 Excel」，完成後至「查看匯出紀錄」下載 Zip 檔 (一個活動一個檔案)。</p>
-              <p>名單資料過多時，仍可能因逾時而匯出失敗，請減少勾選的活動數量後重新匯出。</p>
-              <details class="more">
-                  <summary>詳細規則</summary>
-                  <ul class="list-disc pl-6 space-y-1">
-                    <li>可依活動名稱、活動日期、單位或狀態搜尋活動。</li>
-                    <li>匯出紀錄僅顯示最近 50 筆。</li>
-                    <li>匯出權限與稽核規則同<a href="#field-export">匯出報名資訊</a>。</li>
-                  </ul>
-                </details>
-            </div>
-          </div>
-
-          <div id="sec-sms" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">發送通知簡訊</h2>
-            <div class="fields">
-              <div class="field">
-                <h3>自動發送簡訊</h3>
-                <div class="field-body">
-                <p>於報名者報名成功時，自動發送報名成功簡訊通知。</p>
-                <p>
-                  於「活動管理」新增 / 編輯活動時，勾選「簡訊通知」 (使用需付費)。免費活動於報名完成時發送，付費活動於付款完成時發送；需審核的活動須先通過審核。
-                </p>
-                </div>
-              </div>
-
-              <div class="field">
-                <h3>指定報名者發送簡訊</h3>
-                <div class="field-body">
-                <p>
-                  從「名單與報到管理」勾選要發送簡訊的報名者後，點擊「發送簡訊」並設定：
-                </p>
-                <ul class="list-disc pl-6 space-y-2">
-                  <li>
-                    設定發送時間：須晚於目前時間 15 分鐘以上。系統每 15
-                    分鐘檢查一次排程，實際發送時間可能略有落差。
-                  </li>
-                  <li>立即發送：選擇後，點擊確定送出時即發送簡訊。</li>
-                  <li>
-                    簡訊模組：可選擇「發送行前通知」或「重發報到憑證」，系統會帶入預設簡訊內容。
-                  </li>
-                  <li>
-                    簡訊內容：可視需求修改。每則上限 67 字 (含中英文、標點符號與空白)，超過則加計一則。
-                  </li>
-                  <li>
-                    動態變數：發送時會自動替換為實際內容，可使用以下變數：
-                    <ul class="mt-2 list-disc pl-6 space-y-1">
-                      <li>報名者姓名：<code>%&lt;user_name&gt;</code></li>
-                      <li>活動名稱：<code>%&lt;activity_name&gt;</code></li>
-                      <li>
-                        活動連結：<code>%&lt;shorten_activity_url&gt;</code>
-                      </li>
-                      <li>報名查詢：<code>%&lt;signup_query_url&gt;</code></li>
-                      <li>報到序號：<code>%&lt;signup_serial&gt;</code></li>
-                      <li>付款連結：<code>%&lt;paypage_url&gt;</code></li>
-                    </ul>
-                  </li>
-                </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="sec-checkin" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">現場報到作業</h2>
-            <div
-              class="p-6 bg-white border border-slate-200 rounded-3xl shadow-sm text-base text-slate-600 leading-relaxed"
-            >
-              <ul class="list-disc pl-6 space-y-2">
-                <li>
-                  使用手機等行動裝置登入活動報名平台，進入「QR Code 報到」並開啟相機 (預設關閉)，掃描報名者的報到 QR Code。
-                </li>
-                <li>
-                  若無法掃描，可輸入報名序號後點擊「確認報到」。
-                </li>
-                <li>
-                  首次掃描顯示「已完成報到」；重複掃描已報到的序號時，顯示「已掃描過」。
-                </li>
-                <li>
-                  掃描後會顯示報到資訊；若報名資料設有備註，會一併以設定的文字顏色顯示。
-                </li>
-                <li>
-                  平台的掃描功能僅支援平台發放的 QR Code。展館 QR Code 須於展館閘門掃描，請見<a href="#field-venue">展場入場登錄</a>。
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <!-- 章節：費用與退款 -->
-        <section id="section-fees" class="space-y-12 mt-16 pt-16 border-t border-slate-200">
-          <h1 class="text-3xl font-bold text-slate-900 border-b border-slate-200 pb-5">費用與退款</h1>
-
-          <div id="sec-payment-methods" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">支援的付款方式</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div
-                class="p-6 bg-slate-100/55 border border-slate-200/80 rounded-2xl"
-              >
-                <span
-                  class="text-xs font-bold text-primary-700 bg-primary-100 px-3 py-1 rounded-full"
-                  >線上金流付款</span
-                >
-                <ul
-                  class="mt-4 space-y-3 text-base text-slate-600 list-disc pl-5 marker:text-primary-500"
-                >
-                  <li>信用卡 (國內卡 / 國外卡)</li>
-                  <li>Google Pay</li>
-                  <li>Apple Pay (Safari 限定)</li>
-                  <li>Line Pay</li>
-                </ul>
-              </div>
-              <div
-                class="p-6 bg-slate-100/55 border border-slate-200/80 rounded-2xl"
-              >
-                <span
-                  class="text-xs font-bold text-warning-800 bg-warning-100 px-3 py-1 rounded-full"
-                  >實體線下付款</span
-                >
-                <ul
-                  class="mt-4 space-y-3 text-base text-slate-600 list-disc pl-5 marker:text-warning-500"
-                >
-                  <li>ATM</li>
-                  <li>超商代碼繳費</li>
-                  <li
-                    class="list-none text-slate-500 mt-2 text-sm leading-relaxed"
-                  >
-                    ※ 付款頁會依據付款金額判定顯示。單筆金額上限：超商代碼繳費 20,000 元、ATM 49,999 元、信用卡 199,999 元，超過上限的付款方式不會顯示。
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div id="sec-transaction-fees" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">各項手續費明細</h2>
-            <div
-              class="overflow-x-auto border border-slate-200 rounded-2xl bg-white"
-            >
-              <table class="w-full text-base text-left">
-                <thead
-                  class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200"
-                >
-                  <tr>
-                    <th class="p-4 md:p-5">費用項目</th>
-                    <th class="p-4 md:p-5">計算方式與收費標準</th>
-                    <th class="p-4 md:p-5">說明與規則</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-600">
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">平台使用費</td>
-                    <td class="p-4 md:p-5">
-                      年費優惠價 <strong class="text-primary-600">0 元</strong>
-                    </td>
-                    <td class="p-4 md:p-5">
-                      提供系統建置與維護、資訊安全維護、產品上架與管理、以及銷售報表匯出。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">金流交易手續費</td>
-                    <td class="p-4 md:p-5">
-                      <ul class="list-disc pl-5 space-y-1">
-                        <li>
-                          信用卡 (國內卡) / Apple Pay / Google Pay:
-                          <strong>1.68%</strong>
-                        </li>
-                        <li>信用卡 (國外卡): <strong>3%</strong></li>
-                        <li>Line Pay: <strong>1.995%</strong></li>
-                        <li>ATM 轉帳: <strong>5 元</strong></li>
-                        <li>超商代碼繳費: <strong>23 元</strong></li>
-                      </ul>
-                    </td>
-                    <td class="p-4 md:p-5">
-                      <ul class="list-disc pl-5 space-y-2 text-slate-600">
-                        <li>付費活動需要支付</li>
-                        <li>金流服務商依報名者付款方式收取手續費</li>
-                        <li>
-                          線上金流退款時，金流商會依退款金額比例退回對應手續費
-                        </li>
-                        <li>ATM、超商代碼繳費的交易，退款時不會退回手續費</li>
-                      </ul>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">發票開立費</td>
-                    <td class="p-4 md:p-5"><strong>1.2 元 / 張</strong></td>
-                    <td class="p-4 md:p-5">
-                      <ul class="list-disc pl-5 space-y-2 text-slate-600">
-                        <li>付費活動需要支付</li>
-                        <li>付款完成後由系統自動開立電子發票</li>
-                        <li>
-                          發票服務商依每次開立張數收取開立手續費，交易退款時此費用不會退回。
-                        </li>
-                      </ul>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">簡訊發送費</td>
-                    <td class="p-4 md:p-5">
-                      <strong>0.82 ~ 0.85 元 / 則</strong>
-                    </td>
-                    <td class="p-4 md:p-5">
-                      <ul class="list-disc pl-5 space-y-2 text-slate-600">
-                        <li>選用功能，依實際發生量計算</li>
-                        <li>字數計算請見<a href="#sec-sms">發送通知簡訊</a></li>
-                        <li>僅支援發送國內簡訊。</li>
-                      </ul>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">退款手續費</td>
-                    <td class="p-4 md:p-5">依實際發生之費用計算</td>
-                    <td class="p-4 md:p-5">
-                      退款之匯款手續費
-                      (退款對象若非台灣銀行帳戶，將收取匯款手續費 30 元 / 筆)。
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-slate-50/50 transition-colors">
-                    <td class="p-4 md:p-5 font-semibold">其他費用</td>
-                    <td class="p-4 md:p-5">核實實支實付</td>
-                    <td class="p-4 md:p-5">稅金及相關衍生之費用。</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div id="sec-payment-invoice" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">付款與發票</h2>
-            <div class="p-6 bg-white border border-slate-200 rounded-2xl">
-                <h3 class="text-lg font-bold text-slate-800">ATM 轉帳與超商代碼的繳費期限</h3>
-              <ol class="flow my-4" aria-label="繳費期限">
-                  <li><small>取得繳費代碼後 7 天內</small><strong>以繳費代碼付款</strong></li>
-                  <li class="warn"><small>代碼逾期，報名後 30 天內</small><strong>營運單位「重發付款通知」，報名者重新取得繳費代碼</strong></li>
-                  <li class="stop"><small>報名後超過 30 天</small><strong>付款連結失效，須重新報名</strong></li>
-                </ol>
-              <p class="text-base text-slate-600"><strong>重新報名前，營運單位須先刪除原報名資料</strong>，否則可能被判定為重複報名。所有付款方式的付款連結都在報名後 30 天失效。</p>
-              <h3 class="text-lg font-bold text-slate-800 mt-6 mb-3">電子發票</h3>
-              <ul class="list-disc pl-6 text-base text-slate-600 space-y-2">
-                  <li>
-                    活動報名平台只開立電子發票，電子發票將存在報名者選擇的發票載具。
-                  </li>
-                  <li>
-                    若報名者未申請載具，請選擇將發票存放在 EZpay
-                    平台，中獎時會主動寄送中獎發票給報名者。
-                  </li>
-                  <li>
-                    企業戶索取紙本發票：報名者可使用 EZpay 發票開立 Email
-                    通知，點擊「發票明細」連結至 EZpay 列印統編發票。
-                  </li>
-                </ul>
-            </div>
-          </div>
-
-          <div id="sec-sales" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">銷售紀錄與報表</h2>
-            <div class="p-6 bg-white border border-slate-200 rounded-2xl">
-                <ul class="list-disc pl-6 text-base text-slate-600 space-y-2">
-                  <li>
-                    銷售紀錄：可依訂單編號、付款者 Email 或商品名稱查詢交易，並檢視支付方式、金額、交易狀態
-                    (授權成功 / 交易失敗) 與時間。
-                  </li>
-                  <li>
-                    銷售統計報表：包含匯出起迄日內，該人員所屬活動的所有付款成功交易
-                    (包含已退款之交易)。匯出期間最久 3 個月。
-                  </li>
-                  <li>
-                    報表於背景產生，完成後請至「匯出紀錄」下載 (.xlsx)。報表自匯出後 24 小時失效，請儘早下載。
-                  </li>
-                </ul>
-            </div>
-          </div>
-
-          <div id="sec-refund-flows" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">交易與退款流程</h2>
-            <div
-              class="p-6 bg-white border border-slate-200 rounded-3xl shadow-sm space-y-6"
-            >
-              <div>
-                <h3 class="text-lg font-bold text-slate-800">先確認退款方式</h3>
-                <ul class="routes" aria-label="依付款方式與時間判斷退款方式">
-                <li><span><small>信用卡、Google Pay、Apple Pay、Line Pay</small><strong>付款後 60 天內</strong></span><span class=""><strong>線上退款</strong></span></li>
-                <li><span><small>信用卡、Google Pay、Apple Pay、Line Pay</small><strong>付款超過 60 天</strong></span><span class="off"><strong>線下人工退款</strong></span></li>
-                <li><span><small>ATM 轉帳、超商代碼繳費</small><strong>不限時間</strong></span><span class="off"><strong>線下人工退款</strong></span></li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 class="text-lg font-bold text-slate-800">退款時間與限制</h3>
-                <ul class="mt-4 space-y-4 text-base text-slate-600">
-                  <li class="space-y-1.5">
-                    <span class="font-semibold text-slate-800"
-                      >申請退款時間限制</span
-                    >
-                    <ul
-                      class="list-disc pl-6 space-y-1 text-slate-600 marker:text-primary-500"
-                    >
-                      <li>
-                        當日 21:00 以前的交易，隔日 12:00 以後才可於平台進行退款
-                      </li>
-                      <li>
-                        當日 21:00 以後的交易，後日 12:00
-                        以後才可於平台進行退款。
-                      </li>
-                    </ul>
-                  </li>
-                  <li class="space-y-1.5">
-                    <span class="font-semibold text-slate-800"
-                      >退款與取消報名須分別操作</span
-                    >
-                    <ul
-                      class="list-disc pl-6 space-y-1 text-slate-600 marker:text-primary-500"
-                    >
-                      <li>
-                        退款由行動發展部於行動支付支援平台執行，不會自動取消報名。
-                      </li>
-                      <li>
-                        營運單位須另至活動報名平台的「名單與報到管理」取消報名，系統才會釋出名額。
-                      </li>
-                    </ul>
-                  </li>
-                  </ul>
-              </div>
-
-              <!-- Refund Steps Switch Tabs -->
-              <div class="border-t border-slate-100 pt-6">
-                <h3 class="text-lg font-bold text-slate-800">申請退款流程</h3>
-
-                <div
-                  class="flex gap-2 p-1.5 bg-slate-100 rounded-xl max-w-sm mb-5 mt-4"
-                >
-                  <button
-                    onclick="toggleRefundFlow('online')"
-                    type="button"
-                    id="btn-flow-online"
-                    aria-pressed="true"
-                    class="flex-1 py-2 text-sm font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition-all"
-                  >
-                    線上退款流程
-                  </button>
-                  <button
-                    onclick="toggleRefundFlow('offline')"
-                    type="button"
-                    id="btn-flow-offline"
-                    aria-pressed="false"
-                    class="flex-1 py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition-all"
-                  >
-                    線下人工退款
-                  </button>
-                </div>
-
-                <!-- Online Flow Content -->
-                <div id="flow-online-content" class="space-y-4">
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div
-                      class="p-5 bg-blue-50/50 border border-blue-100/60 rounded-2xl"
-                    >
-                      <span
-                        class="text-sm font-bold text-primary-700 block mb-1"
-                        >步驟 1</span
-                      >
-                      <span class="text-lg font-bold text-slate-800"
-                        >Email 通知行動發展部</span
-                      >
-                      <p class="mt-2 text-base text-slate-600">
-                        營運單位寄送退款 Email，由行動發展部對應窗口辦理。
-                      </p>
-                    </div>
-                    <div
-                      class="p-5 bg-blue-50/50 border border-blue-100/60 rounded-2xl"
-                    >
-                      <span
-                        class="text-sm font-bold text-primary-700 block mb-1"
-                        >步驟 2</span
-                      >
-                      <span class="text-lg font-bold text-slate-800"
-                        >定期統一線上退款</span
-                      >
-                      <p class="mt-2 text-base text-slate-600">
-                        行動發展部統一於每週五或當月月底，在平台系統中執行批次線上退款作業。
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Offline Flow Content -->
-                <div id="flow-offline-content" class="hidden space-y-4">
-                  <div
-                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
-                  >
-                    <div
-                      class="p-4 bg-blue-50/50 border border-blue-100/60 rounded-2xl"
-                    >
-                      <span
-                        class="text-sm font-bold text-primary-700 block mb-1"
-                        >步驟 1</span
-                      >
-                      <span class="text-lg font-bold text-slate-800"
-                        >報名者填寫退款同意書</span
-                      >
-                      <p class="mt-2 text-sm text-slate-600">
-                        營運單位請報名者填寫退款同意書並提供所需文件，由報名者以正本或
-                        Email 回傳。
-                      </p>
-                    </div>
-                    <div
-                      class="p-4 bg-blue-50/50 border border-blue-100/60 rounded-2xl"
-                    >
-                      <span
-                        class="text-sm font-bold text-primary-700 block mb-1"
-                        >步驟 2</span
-                      >
-                      <span class="text-lg font-bold text-slate-800"
-                        >發起退款電子公文</span
-                      >
-                      <p class="mt-2 text-sm text-slate-600">
-                        營運單位於收到退款同意書後，發起退款電子公文，並同時
-                        Email 通知行動發展部。
-                      </p>
-                    </div>
-                    <div
-                      class="p-4 bg-blue-50/50 border border-blue-100/60 rounded-2xl"
-                    >
-                      <span
-                        class="text-sm font-bold text-primary-700 block mb-1"
-                        >步驟 3</span
-                      >
-                      <span class="text-lg font-bold text-slate-800"
-                        >行動發展部執行退款註記</span
-                      >
-                      <p class="mt-2 text-sm text-slate-600">
-                        行動發展部收到公文後，核對文件，並於系統執行退款註記，隨後在公文中附上折讓單與收款人資料等文件。
-                      </p>
-                    </div>
-                    <div
-                      class="p-4 bg-blue-50/50 border border-blue-100/60 rounded-2xl"
-                    >
-                      <span
-                        class="text-sm font-bold text-primary-700 block mb-1"
-                        >步驟 4</span
-                      >
-                      <span class="text-lg font-bold text-slate-800"
-                        >財務執行退款作業</span
-                      >
-                      <ul
-                        class="mt-2 text-sm text-slate-600 list-disc pl-5 space-y-1"
-                      >
-                        <li>
-                          <strong>內部單位：</strong
-                          >營運單位自行列印黏貼單交給行動發展部財務，由行動發展部財務窗口匯款。
-                        </li>
-                        <li>
-                          <strong>外部單位：</strong>填妥黏貼單、附上折讓單與收款人資料後轉交行動發展部，由行動發展部財務窗口匯款。
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <!-- Refund Process General Notes -->
-                  <div
-                    class="mt-6 space-y-2 text-base text-slate-600"
-                  >
-                    <h4 class="font-semibold text-slate-800">線下退款備註</h4>
-                    <ul class="list-disc space-y-2 pl-6 marker:text-primary-500">
-                      <li>每月 15 日前提供退款文件，約於當月 27 日財務進行退款
-                          (遇假日或特殊狀況延後)；若有緊急需求營運單位需事先提出。</li>
-                      <li>報名者提供的線下退款帳戶若非台灣銀行帳號，將收取匯款手續費
-                          $30。</li>
-                      <li>若營運單位決定幫報名者吸收匯款手續費，請於退款公文中註明由營運單位吸收匯款手續費。</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 章節：範本與附件 -->
-        <section id="section-templates" class="space-y-5 mt-16 pt-16 border-t border-slate-200">
-          <h1 class="text-3xl font-bold text-slate-900 border-b border-slate-200 pb-5">範本與附件</h1>
+        <!-- 範本與附件 -->
+        <section id="section-templates" class="space-y-5">
+          <h2 class="cat-title">
+            <span class="icon" aria-hidden="true"
+              ><i class="fa-solid fa-copy"></i></span
+            >範本與附件
+          </h2>
 
           <div id="sec-tpl-active-email" class="template scroll-mt-24">
             <div class="template-head">
               <div>
-                <h2>舉辦活動 Email 通知信範本</h2>
+                <h3>舉辦活動 Email 通知信範本</h3>
                 <p>活動舉辦前一週，通知行動發展部時使用。</p>
               </div>
               <button
-                type="button" onclick="copyToClipboard('tpl-active-email-text', this)"
+                type="button"
+                onclick="copyToClipboard('tpl-active-email-text', this)"
                 class="text-base font-semibold px-4 py-2 bg-primary-700 hover:bg-primary-800 text-white rounded-xl transition-all shadow-sm self-start sm:self-auto"
               >
                 <i class="fa-solid fa-copy mr-1.5"></i> 複製範本
@@ -2540,9 +1012,14 @@
               <summary>查看範本內容</summary>
               <ul class="template-notes">
                 <li>信件內容僅供參考，請依實際情況自行增減內容</li>
-                <li>請於活動前一週通知，以確認活動期間是否有系統更新、升級等維護作業</li>
+                <li>
+                  請於活動前一週通知，以確認活動期間是否有系統更新、升級等維護作業
+                </li>
               </ul>
-              <div id="tpl-active-email-text" class="text-base font-sans space-y-4 leading-relaxed">
+              <div
+                id="tpl-active-email-text"
+                class="text-base font-sans space-y-4 leading-relaxed"
+              >
                 <p>
                   <strong>信件主旨：</strong><br />活動報名平台／XX
                   單位活動使用通知
@@ -2592,11 +1069,12 @@
           <div id="sec-tpl-active-doc-udn" class="template scroll-mt-24">
             <div class="template-head">
               <div>
-                <h2>起案公文範本 (聯合報)</h2>
+                <h3>起案公文範本 (聯合報)</h3>
                 <p>聯合報的付費活動或使用簡訊的活動，發起起案公文時使用。</p>
               </div>
               <button
-                type="button" onclick="copyToClipboard('tpl-active-doc-udn-text', this)"
+                type="button"
+                onclick="copyToClipboard('tpl-active-doc-udn-text', this)"
                 class="text-base font-semibold px-4 py-2 bg-primary-700 hover:bg-primary-800 text-white rounded-xl transition-all shadow-sm self-start sm:self-auto"
               >
                 <i class="fa-solid fa-copy mr-1.5"></i> 複製範本
@@ -2606,10 +1084,17 @@
               <summary>查看範本內容</summary>
               <ul class="template-notes">
                 <li>公文內容僅供參考，請依實際情況自行增減內容</li>
-                <li>因各單位財務、稽核對象不同，請自行新增貴單位的財務會文及副本對象</li>
-                <li>配合財務要求，若使用簡訊發送機制，須發起公文以便後續帳務作業</li>
+                <li>
+                  因各單位財務、稽核對象不同，請自行新增貴單位的財務會文及副本對象
+                </li>
+                <li>
+                  配合財務要求，若使用簡訊發送機制，須發起公文以便後續帳務作業
+                </li>
               </ul>
-              <div id="tpl-active-doc-udn-text" class="text-base font-sans space-y-4 leading-relaxed">
+              <div
+                id="tpl-active-doc-udn-text"
+                class="text-base font-sans space-y-4 leading-relaxed"
+              >
                 <p><strong>公文主旨</strong><br />活動報名平台／活動案名</p>
 
                 <div>
@@ -2665,11 +1150,14 @@
           <div id="sec-tpl-active-doc-non-udn" class="template scroll-mt-24">
             <div class="template-head">
               <div>
-                <h2>起案公文範本 (非聯合報)</h2>
-                <p>非聯合報單位的付費活動或使用簡訊的活動，發起起案公文時使用。</p>
+                <h3>起案公文範本 (非聯合報)</h3>
+                <p>
+                  非聯合報單位的付費活動或使用簡訊的活動，發起起案公文時使用。
+                </p>
               </div>
               <button
-                type="button" onclick="copyToClipboard('tpl-active-doc-non-text', this)"
+                type="button"
+                onclick="copyToClipboard('tpl-active-doc-non-text', this)"
                 class="text-base font-semibold px-4 py-2 bg-primary-700 hover:bg-primary-800 text-white rounded-xl transition-all shadow-sm self-start sm:self-auto"
               >
                 <i class="fa-solid fa-copy mr-1.5"></i> 複製範本
@@ -2679,10 +1167,17 @@
               <summary>查看範本內容</summary>
               <ul class="template-notes">
                 <li>公文內容僅供參考，請依實際情況自行增減內容</li>
-                <li>因各單位財務、稽核對象不同，請自行新增貴單位的財務會文及副本對象</li>
-                <li>配合財務要求，若使用簡訊發送機制，須發起公文以便後續帳務作業</li>
+                <li>
+                  因各單位財務、稽核對象不同，請自行新增貴單位的財務會文及副本對象
+                </li>
+                <li>
+                  配合財務要求，若使用簡訊發送機制，須發起公文以便後續帳務作業
+                </li>
               </ul>
-              <div id="tpl-active-doc-non-text" class="text-base font-sans space-y-4 leading-relaxed">
+              <div
+                id="tpl-active-doc-non-text"
+                class="text-base font-sans space-y-4 leading-relaxed"
+              >
                 <p><strong>公文主旨</strong><br />活動報名平台／活動案名</p>
 
                 <div>
@@ -2738,11 +1233,12 @@
           <div id="sec-tpl-refund-email" class="template scroll-mt-24">
             <div class="template-head">
               <div>
-                <h2>退款 Email 通知信範本</h2>
+                <h3>退款 Email 通知信範本</h3>
                 <p>申請線上或線下退款，通知行動發展部時使用。</p>
               </div>
               <button
-                type="button" onclick="copyToClipboard('tpl-refund-email-text', this)"
+                type="button"
+                onclick="copyToClipboard('tpl-refund-email-text', this)"
                 class="text-base font-semibold px-4 py-2 bg-primary-700 hover:bg-primary-800 text-white rounded-xl transition-all shadow-sm self-start sm:self-auto"
               >
                 <i class="fa-solid fa-copy mr-1.5 font-normal"></i> 複製範本
@@ -2751,9 +1247,16 @@
             <details>
               <summary>查看範本內容</summary>
               <ul class="template-notes">
-                <li>線上與線下退款皆使用此範本通知；線下退款另須發起公文，請使用「線下退款公文範本」。</li>
-                <li>行動發展部將於每週五或當月月底前統一辦理退款，並於退款完成後以 Email 回覆通知。</li>
-                <li>平台不收取退款手續費，信用卡退款也不收手續費。已開立發票所產生的發票手續費不會退回，可由營運單位選擇自行吸收，或由報名者吸收。</li>
+                <li>
+                  線上與線下退款皆使用此範本通知；線下退款另須發起公文，請使用「線下退款公文範本」。
+                </li>
+                <li>
+                  行動發展部將於每週五或當月月底前統一辦理退款，並於退款完成後以
+                  Email 回覆通知。
+                </li>
+                <li>
+                  平台不收取退款手續費，信用卡退款也不收手續費。已開立發票所產生的發票手續費不會退回，可由營運單位選擇自行吸收，或由報名者吸收。
+                </li>
               </ul>
               <div
                 id="tpl-refund-email-text"
@@ -2791,11 +1294,12 @@
           <div id="sec-tpl-refund-doc" class="template scroll-mt-24">
             <div class="template-head">
               <div>
-                <h2>線下退款公文範本</h2>
+                <h3>線下退款公文範本</h3>
                 <p>申請線下退款，發起公文時使用。</p>
               </div>
               <button
-                type="button" onclick="copyToClipboard('tpl-refund-doc-text', this)"
+                type="button"
+                onclick="copyToClipboard('tpl-refund-doc-text', this)"
                 class="text-base font-semibold px-4 py-2 bg-primary-700 hover:bg-primary-800 text-white rounded-xl transition-all shadow-sm self-start sm:self-auto"
               >
                 <i class="fa-solid fa-copy mr-1.5 font-normal"></i> 複製範本
@@ -2803,7 +1307,10 @@
             </div>
             <details>
               <summary>查看範本內容</summary>
-              <div id="tpl-refund-doc-text" class="text-base font-sans space-y-4 leading-relaxed">
+              <div
+                id="tpl-refund-doc-text"
+                class="text-base font-sans space-y-4 leading-relaxed"
+              >
                 <p>
                   <strong>公文主旨：</strong
                   ><br />【申請線下退款】[請輸入活動案名]
@@ -2860,16 +1367,14 @@
           </div>
 
           <div id="sec-tpl-attachments" class="scroll-mt-24 space-y-4">
-            <h2 class="text-2xl font-bold text-slate-800">
-              附件與空白表單下載
-            </h2>
+            <h3 class="text-xl font-bold pt-4">附件與空白表單下載</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
               <!-- Attachment Item 1 -->
               <div
                 class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-md transition-all flex items-center justify-between"
               >
                 <div class="flex items-center gap-3">
-                  <div class="p-3 bg-blue-50 text-blue-600 rounded-xl">
+                  <div class="p-3 bg-primary-50 text-primary-600 rounded-xl">
                     <i class="fa-solid fa-file-word text-2xl"></i>
                   </div>
                   <div>
@@ -2896,7 +1401,7 @@
                 class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-md transition-all flex items-center justify-between"
               >
                 <div class="flex items-center gap-3">
-                  <div class="p-3 bg-blue-50 text-blue-600 rounded-xl">
+                  <div class="p-3 bg-primary-50 text-primary-600 rounded-xl">
                     <i class="fa-solid fa-file-word text-2xl"></i>
                   </div>
                   <div>
@@ -2921,13 +1426,12 @@
           </div>
         </section>
 
-        <!-- Bottom footer info -->
         <footer
           class="mt-16 pt-8 border-t border-slate-200 text-center text-xs text-slate-500 space-y-2"
         >
           <p>
-            © 2026 行動發展部 營運及技術支援小組 版權所有 | 手冊版本：v2.0.0
-            (更新於 2026/12/28)
+            © 2026 行動發展部 營運及技術支援小組 版權所有 | 版本：v2.0.0 (更新於
+            2026/12/30)
           </p>
         </footer>
       </main>
@@ -2939,212 +1443,59 @@
 
     <!-- Scripts & Core Logic -->
     <script>
-      // Force light-theme
-      document.documentElement.classList.remove("dark");
-
-      // Sidebar responsive drawer
-      const sidebarToggle = document.getElementById("sidebar-toggle");
-      const sidebar = document.getElementById("sidebar");
-
-      const backdrop = document.getElementById("sidebar-backdrop");
-
-      function setSidebar(open) {
-        sidebar.classList.toggle("-translate-x-full", !open);
-        backdrop.hidden = !open;
-        sidebarToggle.setAttribute("aria-expanded", String(open));
-        sidebarToggle.setAttribute("aria-label", open ? "關閉目錄" : "開啟目錄");
-      }
-
-      sidebarToggle.addEventListener("click", () =>
-        setSidebar(sidebar.classList.contains("-translate-x-full")),
-      );
-      backdrop.addEventListener("click", () => setSidebar(false));
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !backdrop.hidden) {
-          setSidebar(false);
-          sidebarToggle.focus();
+      // 展開目標所在的收合內容
+      function reveal(el) {
+        for (
+          let d = el?.closest("details");
+          d;
+          d = d.parentElement.closest("details")
+        ) {
+          d.open = true;
         }
+      }
+      const hashTarget = () =>
+        document.getElementById(decodeURIComponent(location.hash.slice(1)));
+
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (link)
+          reveal(document.getElementById(link.getAttribute("href").slice(1)));
       });
+      window.addEventListener("hashchange", () => reveal(hashTarget()));
 
-      const sidebarLinks = Array.from(
-        document.querySelectorAll('.sidebar-link[href^="#"]'),
+      // 分類導覽：標示目前捲動到的分類
+      const cats = document.querySelector(".cats");
+      const catLinks = [...cats.querySelectorAll("a")];
+      const catSections = catLinks.map((a) =>
+        document.getElementById(a.getAttribute("href").slice(1)),
       );
-      const fixedHeaderOffset = 92;
-
-      function isVisibleSection(section) {
-        return (
-          section &&
-          !section.closest(".hidden") &&
-          section.offsetParent !== null
-        );
-      }
-
-      function setActiveSidebarLink(id) {
-        sidebarLinks.forEach((link) => {
-          const isActive = link.getAttribute("href") === `#${id}`;
-          link.classList.toggle("sidebar-active", isActive);
-          if (isActive) {
-            link.setAttribute("aria-current", "true");
-            // 只捲動側欄，避免中斷頁面的平滑捲動
-            const top = link.getBoundingClientRect().top;
-            if (top < 80 || top > window.innerHeight - 60) {
-              sidebar.scrollTop += top - window.innerHeight / 2;
-            }
-          } else {
-            link.removeAttribute("aria-current");
-          }
-        });
-      }
-
-      function getTrackedSections() {
-        return sidebarLinks
-          .map((link) => {
-            const id = decodeURIComponent(link.getAttribute("href").slice(1));
-            const section = document.getElementById(id);
-            return section && isVisibleSection(section)
-              ? { id, section }
-              : null;
-          })
-          .filter(Boolean);
-      }
-
-      let manualScrollLock = false;
-      let scrollTicking = false;
-      // 點選目錄後固定標示該項，直到使用者自行捲動（頁尾章節無法捲到頂端）
-      let pinnedId = null;
+      let pinned = null; // 點選後固定標示，直到使用者自行捲動
       ["wheel", "touchmove", "keydown", "pointerdown"].forEach((type) =>
-        window.addEventListener(type, () => (pinnedId = null), { passive: true }),
+        window.addEventListener(type, () => (pinned = null), { passive: true }),
       );
 
-      function updateActiveSidebarFromScroll() {
-        if (manualScrollLock || pinnedId) return;
-
-        const sections = getTrackedSections();
-        if (sections.length === 0) return;
-
-        const marker = window.scrollY + fixedHeaderOffset + 12;
-        let current = sections[0];
-
-        for (const item of sections) {
-          if (item.section.offsetTop <= marker) {
-            current = item;
-          } else {
-            break;
-          }
-        }
-
-        const nearBottom =
+      function updateActiveCat() {
+        const line = window.innerHeight * 0.3;
+        const atBottom =
           window.innerHeight + window.scrollY >=
           document.documentElement.scrollHeight - 4;
-        if (nearBottom) {
-          current = sections[sections.length - 1];
-        }
-
-        setActiveSidebarLink(current.id);
+        let index = catSections.findLastIndex(
+          (el) => el.getBoundingClientRect().top <= line,
+        );
+        if (atBottom) index = catLinks.length - 1;
+        const active = pinned || catLinks[Math.max(0, index)];
+        if (active.hasAttribute("aria-current")) return;
+        catLinks.forEach((a) => a.removeAttribute("aria-current"));
+        active.setAttribute("aria-current", "true");
+        // 手機的分類列：將目前分類捲入畫面
+        cats.scrollTo({ left: active.offsetLeft - 16, behavior: "smooth" });
       }
-
-      function scheduleActiveSidebarUpdate() {
-        if (scrollTicking) return;
-        scrollTicking = true;
-        requestAnimationFrame(() => {
-          scrollTicking = false;
-          updateActiveSidebarFromScroll();
-        });
-      }
-
-      sidebarLinks.forEach((link) => {
-        link.addEventListener("click", (event) => {
-          const id = decodeURIComponent(link.getAttribute("href").slice(1));
-          const target = document.getElementById(id);
-
-          if (!isVisibleSection(target)) return;
-
-          event.preventDefault();
-          manualScrollLock = true;
-          pinnedId = id;
-          setActiveSidebarLink(id);
-
-          const top = Math.max(
-            0,
-            target.getBoundingClientRect().top +
-              window.scrollY -
-              fixedHeaderOffset,
-          );
-          window.scrollTo({ top });
-          history.pushState(null, "", `#${id}`);
-
-          if (window.innerWidth < 1024 && sidebar) {
-            setSidebar(false);
-          }
-
-          window.setTimeout(() => {
-            manualScrollLock = false;
-            updateActiveSidebarFromScroll();
-          }, 650);
-        });
+      cats.addEventListener("click", (e) => {
+        const link = e.target.closest("a");
+        if (!link) return;
+        pinned = link;
+        updateActiveCat();
       });
-
-      // Refund tab switcher
-      function toggleRefundFlow(type) {
-        const onlineBtn = document.getElementById("btn-flow-online");
-        const offlineBtn = document.getElementById("btn-flow-offline");
-        const onlineContent = document.getElementById("flow-online-content");
-        const offlineContent = document.getElementById("flow-offline-content");
-
-        onlineBtn.setAttribute("aria-pressed", String(type === "online"));
-        offlineBtn.setAttribute("aria-pressed", String(type !== "online"));
-
-        if (type === "online") {
-          onlineBtn.className =
-            "flex-1 py-2 text-sm font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition-all";
-          offlineBtn.className =
-            "flex-1 py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition-all";
-          onlineContent.classList.remove("hidden");
-          offlineContent.classList.add("hidden");
-        } else {
-          offlineBtn.className =
-            "flex-1 py-2 text-sm font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition-all";
-          onlineBtn.className =
-            "flex-1 py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition-all";
-          offlineContent.classList.remove("hidden");
-          onlineContent.classList.add("hidden");
-        }
-      }
-
-      // Config Page tabs
-      function toggleActiveConfigTab(tab) {
-        const basicBtn = document.getElementById("btn-tab-basic");
-        const displayBtn = document.getElementById("btn-tab-display");
-        const emailBtn = document.getElementById("btn-tab-email");
-
-        const basicContent = document.getElementById("config-basic-tab");
-        const displayContent = document.getElementById("config-display-tab");
-        const emailContent = document.getElementById("config-email-tab");
-
-        const activeClass =
-          "flex-1 py-2 text-sm font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition-all";
-        const inactiveClass =
-          "flex-1 py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition-all";
-
-        if (basicBtn) basicBtn.className = inactiveClass;
-        if (displayBtn) displayBtn.className = inactiveClass;
-        if (emailBtn) emailBtn.className = inactiveClass;
-
-        if (basicContent) basicContent.classList.add("hidden");
-        if (displayContent) displayContent.classList.add("hidden");
-        if (emailContent) emailContent.classList.add("hidden");
-
-        if (tab === "basic") {
-          if (basicBtn) basicBtn.className = activeClass;
-          if (basicContent) basicContent.classList.remove("hidden");
-        } else if (tab === "display") {
-          if (displayBtn) displayBtn.className = activeClass;
-          if (displayContent) displayContent.classList.remove("hidden");
-        } else {
-          if (emailBtn) emailBtn.className = activeClass;
-          if (emailContent) emailContent.classList.remove("hidden");
-        }
-      }
 
       // 將範本預覽轉為純文字：標題前空一行，清單逐行列出
       function getTemplateText(el) {
@@ -3164,7 +1515,10 @@
           if (!text) return;
           const isItem = node.tagName === "LI" || text.startsWith("•");
           const isHeading = Boolean(node.querySelector("strong"));
-          if (lines.length && (isHeading || (!isItem && previousTag === "item"))) {
+          if (
+            lines.length &&
+            (isHeading || (!isItem && previousTag === "item"))
+          ) {
             lines.push("");
           }
           lines.push(isItem ? `• ${text.replace(/^•\s*/, "")}` : text);
@@ -3198,15 +1552,9 @@
         }, 2000);
       }
 
-      // 前往指定內容；若位於未顯示的退款流程頁籤，先切換頁籤
+      // 前往指定內容
       function goTo(el) {
-        const flow = el.closest("#flow-online-content, #flow-offline-content");
-        if (flow) {
-          toggleRefundFlow(flow.id === "flow-online-content" ? "online" : "offline");
-        }
-        const details = el.closest("details");
-        if (details) details.open = true;
-        if (window.innerWidth < 1024) setSidebar(false);
+        reveal(el);
         el.scrollIntoView({ block: "center" });
         el.classList.add("search-hit");
         setTimeout(() => el.classList.remove("search-hit"), 2500);
@@ -3215,28 +1563,29 @@
       // 全文搜尋：以段落、清單項目、儲存格為單位
       const searchIndex = [];
       document
-        .querySelectorAll('main [id^="sec-"]:not(#sec-utm)')
+        .querySelectorAll('main .qa, main [id^="sec-"]')
         .forEach((section) => {
-          const heading = section.querySelector("h1, h2");
-          section.querySelectorAll("h2, h3, h4, h5, p, li, td, pre").forEach((el) => {
-            const hiddenParent = el.closest(".hidden");
-            if (hiddenParent && hiddenParent.id !== "flow-offline-content") return;
-            if (el.querySelector("h3, h4, p, li")) return;
-            const text = el.textContent.replace(/\s+/g, " ").trim();
-            if (!text) return;
-            const label = el
-              .closest(".field, tr")
-              ?.querySelector("h3, td")
-              ?.textContent.replace(/\s+/g, " ")
-              .trim();
-            const title = heading.textContent.replace(/\s+/g, " ").trim();
-            searchIndex.push({
-              el,
-              text,
-              path: label && label !== text ? `${title} › ${label}` : title,
-              isHeading: /^H/.test(el.tagName),
+          const heading = section.querySelector("h1, h2, h3");
+          section
+            .querySelectorAll("h2, h3, h4, h5, p, li, td, pre")
+            .forEach((el) => {
+              if (el.closest(".hidden")) return;
+              if (el.querySelector("h3, h4, p, li")) return;
+              const text = el.textContent.replace(/\s+/g, " ").trim();
+              if (!text) return;
+              const label = el
+                .closest("tr:not(.qa tr)")
+                ?.querySelector("h3, td")
+                ?.textContent.replace(/\s+/g, " ")
+                .trim();
+              const title = heading.textContent.replace(/\s+/g, " ").trim();
+              searchIndex.push({
+                el,
+                text,
+                path: label && label !== text ? `${title} › ${label}` : title,
+                isHeading: /^H/.test(el.tagName),
+              });
             });
-          });
         });
 
       function findMatches(query) {
@@ -3302,9 +1651,17 @@
           const current = buttons.indexOf(document.activeElement);
           if (e.key === "Escape") {
             panel.hidden = true;
-          } else if (e.key === "Enter" && e.target === input && !e.isComposing) {
+          } else if (
+            e.key === "Enter" &&
+            e.target === input &&
+            !e.isComposing
+          ) {
             buttons[0]?.click();
-          } else if (e.key === "ArrowDown" && !e.isComposing && buttons.length) {
+          } else if (
+            e.key === "ArrowDown" &&
+            !e.isComposing &&
+            buttons.length
+          ) {
             e.preventDefault();
             buttons[Math.min(current + 1, buttons.length - 1)].focus();
           } else if (e.key === "ArrowUp" && current >= 0) {
@@ -3317,7 +1674,6 @@
         });
       }
       setupSearch("global-search");
-      setupSearch("mobile-search");
 
       // 列印時展開所有範本，結束後還原
       window.addEventListener("beforeprint", () => {
@@ -3344,31 +1700,29 @@
         { passive: true },
       );
 
-      window.addEventListener("scroll", scheduleActiveSidebarUpdate, {
-        passive: true,
+      // 主視覺的搜尋框捲出畫面後，改由頁首按鈕回到搜尋
+      const searchOpen = document.getElementById("search-open");
+      const searchInput = document.getElementById("global-search");
+      new IntersectionObserver(
+        ([entry]) => {
+          searchOpen.hidden = entry.isIntersecting;
+        },
+        { rootMargin: "-64px 0px 0px" },
+      ).observe(searchInput);
+      searchOpen.addEventListener("click", () => {
+        window.scrollTo({ top: 0 });
+        searchInput.focus({ preventScroll: true });
       });
-      window.addEventListener("resize", scheduleActiveSidebarUpdate);
 
+      window.addEventListener("scroll", updateActiveCat, { passive: true });
+      window.addEventListener("resize", updateActiveCat);
       window.addEventListener("load", () => {
-        const id = decodeURIComponent(window.location.hash.replace("#", ""));
-        const target = id ? document.getElementById(id) : null;
-
-        if (isVisibleSection(target)) {
-          window.setTimeout(() => {
-            window.scrollTo({
-              top: Math.max(
-                0,
-                target.getBoundingClientRect().top +
-                  window.scrollY -
-                  fixedHeaderOffset,
-              ),
-              behavior: "auto",
-            });
-            setActiveSidebarLink(id);
-          }, 0);
-        } else {
-          updateActiveSidebarFromScroll();
+        const target = location.hash ? hashTarget() : null;
+        if (target) {
+          reveal(target);
+          target.scrollIntoView({ behavior: "auto" });
         }
+        updateActiveCat();
       });
     </script>
   </body>
